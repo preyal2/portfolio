@@ -10,7 +10,7 @@ const roles = [
   "Data Analytics & ML Engineer",
   "Generative AI & Agent Builder",
   "Full-Stack Software Developer",
-  "245+ Solved LeetCode Solutions",
+  "328+ Solved LeetCode Solutions",
   "Systems & Cloud Architect",
   "Computer Engineering Student",
 ];
@@ -201,7 +201,7 @@ export function Hero({ onHireMeClick }: HeroProps) {
             style={{ fontFamily: "Inter, sans-serif" }}
           >
             Transforming raw data into predictive intelligence, engineering autonomous AI agents
-            with Google Gemini 3.8 Flash, and architecting resilient full-stack systems with 245+
+            with Google Gemini 3.8 Flash, and architecting resilient full-stack systems with 328+
             solved algorithmic challenges.
           </motion.p>
 
@@ -396,7 +396,7 @@ export function Hero({ onHireMeClick }: HeroProps) {
                 className="text-sky-400 text-xs font-semibold"
                 style={{ fontFamily: "JetBrains Mono, monospace" }}
               >
-                🔥 245+ Solved DSA (Top Runtimes)
+                🔥 328+ Solved DSA (Top Runtimes)
               </p>
             </motion.div>
           </div>

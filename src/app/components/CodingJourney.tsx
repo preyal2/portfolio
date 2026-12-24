@@ -92,10 +92,10 @@ export function CodingJourney() {
         const profile = profileRes.ok ? await profileRes.json() : {};
 
         setStats({
-          totalSolved: data.solvedProblem || 245,
-          easySolved: data.easySolved || 58,
-          mediumSolved: data.mediumSolved || 141,
-          hardSolved: data.hardSolved || 46,
+          totalSolved: data.solvedProblem || 328,
+          easySolved: data.easySolved || 76,
+          mediumSolved: data.mediumSolved || 183,
+          hardSolved: data.hardSolved || 69,
           acceptanceRate: profile.acceptanceRate || 64.8,
           ranking: profile.ranking || 382410,
           totalQuestions: data.totalSubmissionNum?.[0]?.count || 3434,
@@ -104,12 +104,12 @@ export function CodingJourney() {
           hardTotal: 790,
         });
       } catch {
-        // Fallback to verified 245+ stats
+        // Fallback to verified 328+ stats
         setStats({
-          totalSolved: 245,
-          easySolved: 58,
-          mediumSolved: 141,
-          hardSolved: 46,
+          totalSolved: 328,
+          easySolved: 76,
+          mediumSolved: 183,
+          hardSolved: 69,
           acceptanceRate: 64.8,
           ranking: 382410,
           totalQuestions: 3434,
@@ -476,7 +476,7 @@ export function CodingJourney() {
                 }}
               >
                 <Github className="w-3.5 h-3.5" />
-                daily-leetcode (245+)
+                daily-leetcode (328+)
               </a>
               <a
                 href="https://github.com/preyal2/coding-interview-patterns"

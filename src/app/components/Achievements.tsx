@@ -15,10 +15,10 @@ const achievements = [
   },
   {
     icon: Flame,
-    value: 245,
+    value: 328,
     suffix: "+",
     label: "LeetCode Solved",
-    description: "58 Easy, 141 Med, 46 Hard",
+    description: "76 Easy, 183 Med, 69 Hard",
     color: "#F97316",
     gradient: "from-orange-600 to-orange-400",
   },

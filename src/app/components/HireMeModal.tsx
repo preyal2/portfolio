@@ -169,7 +169,7 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                     Data Analytics &amp; Machine Learning Engineer | Generative AI &amp; Software Developer
                   </p>
                   <p className="text-[#A1A1AA] text-xs mt-2 leading-relaxed">
-                    Actively seeking Software Engineering, AI/ML, and Data Analytics Internship &amp; Full-Time roles. Proven engineering excellence in predictive modeling, autonomous AI agents (Gemini 3.8 Flash), production full-stack systems, and 245+ solved algorithmic challenges.
+                    Actively seeking Software Engineering, AI/ML, and Data Analytics Internship &amp; Full-Time roles. Proven engineering excellence in predictive modeling, autonomous AI agents (Gemini 3.8 Flash), production full-stack systems, and 328+ solved algorithmic challenges.
                   </p>
                 </div>
               </div>
@@ -218,7 +218,7 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                     </span>
                     <div className="text-xs">
                       <span className="font-semibold text-white block">Strong Coding &amp; CS Fundamentals</span>
-                      <span className="text-[#A1A1AA]">Computer Engineering at GTU with 245+ solved LeetCode challenges and 14 interview pattern blueprints.</span>
+                      <span className="text-[#A1A1AA]">Computer Engineering at GTU with 328+ solved LeetCode challenges and 14 interview pattern blueprints.</span>
                     </div>
                   </li>
                   <li className="flex gap-2.5 items-start">

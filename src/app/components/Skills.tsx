@@ -56,7 +56,7 @@ const genAi: SkillItem[] = [
 ];
 
 const frontend: SkillItem[] = [
-  { name: "React 19",       icon: "⚛️", color: "#61DAFB", level: "Advanced",     width: 88 },
+  { name: "React 18",       icon: "⚛️", color: "#61DAFB", level: "Advanced",     width: 88 },
   { name: "Tailwind CSS",   icon: "💨", color: "#38BDF8", level: "Expert",       width: 90 },
   { name: "Vite 6",         icon: "⚡", color: "#646CFF", level: "Advanced",     width: 85 },
   { name: "HTML5 & Canvas", icon: "🌐", color: "#EA580C", level: "Expert",       width: 92 },
@@ -357,7 +357,7 @@ export function Skills() {
             <div className="flex items-center gap-3 mb-5">
               <BookOpen className="w-4.5 h-4.5 text-pink-400" />
               <h3 className="text-white font-bold text-sm" style={{ fontFamily: "Poppins,sans-serif" }}>
-                CS Core Foundations &amp; Algorithmic Discipline (245+ Solved DSA)
+                CS Core Foundations &amp; Algorithmic Discipline (328+ Solved DSA)
               </h3>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-3">

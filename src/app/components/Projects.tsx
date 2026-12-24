@@ -39,7 +39,7 @@ const projects: Project[] = [
     description:
       "A real-time intelligent mock interview coach powered by Google Gemini 3.8 Flash across 5 specialized engineering tracks (DSA, Frontend, Backend, System Design, Behavioral) with two-way voice dictation and in-browser code execution sandbox.",
     tags: ["ai", "web"] as FilterType[],
-    tech: ["React 19", "TypeScript 5.7", "Gemini 3.8 Flash", "Web Speech API", "Tailwind CSS", "Vite 6"],
+    tech: ["React 18", "TypeScript 5.7", "Gemini 3.8 Flash", "Web Speech API", "Tailwind CSS", "Vite 6"],
     live: "https://preyal2.github.io/ai-interview-coach/",
     github: "https://github.com/preyal2/ai-interview-coach",
     featured: true,
@@ -87,7 +87,7 @@ const projects: Project[] = [
     description:
       "An autonomous multi-step culinary AI agent that evaluates strict dietary restrictions, allergen constraints, and target calories with context-aware ingredient substitution algorithms and macro balancing.",
     tags: ["ai", "web"] as FilterType[],
-    tech: ["TypeScript 5.7", "React 19", "Vite 6", "Autonomous Agents", "LLM Chaining", "Tailwind CSS"],
+    tech: ["TypeScript", "React 18", "Vite 6", "Autonomous Agents", "LLM Chaining", "Tailwind CSS 4"],
     live: "https://recipepreparationagent.netlify.app/",
     github: "https://github.com/preyal2/SmartRecipePreparationAgent",
     featured: true,
@@ -99,11 +99,11 @@ const projects: Project[] = [
       "Autonomous multi-step LLM reasoning engine evaluating strict dietary restrictions, allergen constraints, and caloric goals",
       "Context-aware culinary ingredient substitution algorithm utilizing semantic prompt chains and nutritional macro-balancing",
       "Step-by-step interactive cooking instructions with synchronized preparation timers and portion scaling",
-      "Zero-runtime-error type-safe architecture engineered with TypeScript 5.7 and React 19",
+      "Zero-runtime-error type-safe architecture engineered with TypeScript and React 18",
     ],
     challenges:
       "Designing robust LLM chain validation routines to guarantee culinary feasibility and nutritional consistency across unpredictable user inputs.",
-    learning: ["Autonomous Agent Workflows", "Semantic Prompt Chaining", "Constraint Satisfaction", "React 19"],
+    learning: ["Autonomous Agent Workflows", "Semantic Prompt Chaining", "Constraint Satisfaction", "React 18"],
   },
   {
     id: 4,
@@ -181,9 +181,9 @@ const projects: Project[] = [
     id: 7,
     title: "Modern Developer Portfolio & Digital Showcase",
     description:
-      "A modern, high-performance developer portfolio built with React 19, TypeScript 5.7, Tailwind CSS, and Vite 6 — featuring live GitHub and LeetCode API telemetry, glassmorphic UI, and automated CI/CD.",
+      "A modern, high-performance developer portfolio built with React 18, TypeScript, Tailwind CSS 4, and Vite 6 — featuring live GitHub and LeetCode API telemetry, glassmorphic UI, and automated CI/CD.",
     tags: ["web"] as FilterType[],
-    tech: ["React 19", "TypeScript 5.7", "Tailwind CSS", "Vite 6", "Framer Motion", "CI/CD"],
+    tech: ["React 18", "TypeScript", "Tailwind CSS 4", "Vite 6", "Framer Motion", "CI/CD"],
     live: "https://portfolio-preyal2s-projects.vercel.app",
     github: "https://github.com/preyal2/portfolio",
     featured: false,
@@ -192,14 +192,14 @@ const projects: Project[] = [
     colorPrimary: "#3B82F6",
     colorSecondary: "#7C3AED",
     keyFeatures: [
-      "Ultra-responsive interactive UI engineered with React 19, TypeScript, and modern glassmorphic Tailwind styling",
+      "Ultra-responsive interactive UI engineered with React 18, TypeScript, and modern glassmorphic Tailwind styling",
       "Live API telemetry integration fetching real-time GitHub repositories, commit graphs, and LeetCode algorithmic stats",
       "Interactive Recruiter Action Hub with 1-click modal, direct PDF resume download, and verified certification viewer",
       "Dual deployment pipelines automated across Vercel and Netlify with instant build verifications",
     ],
     challenges:
       "Architecting a fast, accessible SPA with multiple live API calls while keeping Lighthouse score high through lazy loading and optimized assets.",
-    learning: ["React 19 Architecture", "Strict TypeScript", "Performance Optimization", "Automated CI/CD"],
+    learning: ["React 18 Architecture", "Strict TypeScript", "Performance Optimization", "Automated CI/CD"],
   },
   {
     id: 8,
@@ -251,9 +251,9 @@ const projects: Project[] = [
   },
   {
     id: 10,
-    title: "Daily LeetCode Algorithmic Vault (245+ Solved)",
+    title: "Daily LeetCode Algorithmic Vault (328+ Solved)",
     description:
-      "A curated algorithmic practice repository containing 245+ verified solutions (58 Easy, 141 Medium, 46 Hard) in Python 3.12 with sub-millisecond runtimes, optimal Big-O bounds, and automated LeetSync CI/CD synchronization.",
+      "A curated algorithmic practice repository containing 328+ verified solutions (76 Easy, 183 Medium, 69 Hard) in Python 3.12 with sub-millisecond runtimes, optimal Big-O bounds, and automated LeetSync CI/CD synchronization.",
     tags: ["practice"] as FilterType[],
     tech: ["Python 3.12", "LeetSync CI/CD", "Big-O Analysis", "Data Structures", "Algorithms", "DSA"],
     live: "https://leetcode.com/u/preyal2/",
@@ -264,7 +264,7 @@ const projects: Project[] = [
     colorPrimary: "#F59E0B",
     colorSecondary: "#EA580C",
     keyFeatures: [
-      "245+ verified solutions spanning 58 Easy, 141 Medium, and 46 Hard problems with sub-millisecond execution times",
+      "328+ verified solutions spanning 76 Easy, 183 Medium, and 69 Hard problems with sub-millisecond execution times",
       "Structured pattern matrix covering 8 domains: Two Pointers, Sliding Window, Linked Lists, Trees, DP, Backtracking, Graphs",
       "Continuous live LeetCode synchronization via LeetSync maintaining an active GitHub contribution streak",
       "Annotated with formal time and space complexity proofs and edge case breakdowns",
