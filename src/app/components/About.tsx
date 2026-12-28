@@ -5,13 +5,14 @@ import {
   Target, CheckCircle2, Linkedin, Github,
 } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { LEETCODE_SNAPSHOT, PROFILE } from "../data/profile";
 
 // ─── Recruiter-priority "Quick Snapshot" data ──────────────────────────────
 const snapshot = [
   { label: "Looking For",   value: "SWE / AI / ML / Data Analytics Roles", icon: Target,        color: "#2563EB" },
   { label: "Education",     value: "B.E. Computer Engineering (GTU)",       icon: GraduationCap, color: "#7C3AED" },
-  { label: "Experience",    value: "3+ Industry Internships Completed",     icon: Briefcase,     color: "#22C55E" },
-  { label: "DSA Practice",  value: "328+ Solved (Top Runtimes)",           icon: Award,         color: "#F59E0B" },
+  { label: "Experience",    value: `${PROFILE.counts.internships}+ Industry Internships Completed`,     icon: Briefcase,     color: "#22C55E" },
+  { label: "DSA Practice",  value: `${LEETCODE_SNAPSHOT.totalSolved}+ Solved · ${LEETCODE_SNAPSHOT.streak}d Streak`,           icon: Award,         color: "#F59E0B" },
 ];
 
 // ─── Core competencies as recruiter-scannable bullets ──────────────────────
@@ -21,15 +22,15 @@ const strengths = [
   "Autonomous AI agent pipelines with Google Gemini 3.8 Flash & Web Speech AI",
   "Modern frontend engineering with React 18, TypeScript & Tailwind CSS 4",
   "Production backend APIs & systems in FastAPI, PHP 8.3 MVC, MySQL & SQLite",
-  "Algorithmic problem-solving: 328+ LeetCode problems across 14 core patterns",
+  `Algorithmic problem-solving: ${LEETCODE_SNAPSHOT.totalSolved}+ LeetCode problems across ${PROFILE.counts.interviewPatterns} core patterns`,
 ];
 
 export function About() {
   return (
     <section
       id="about"
-      className="relative section-padding overflow-hidden"
-      style={{ background: "#0A0A0A" }}
+      className="relative section-padding overflow-hidden portfolio-section"
+      style={{ background: "var(--surface-page)" }}
     >
       {/* Background accents */}
       <div className="absolute inset-0 pointer-events-none">
@@ -188,8 +189,16 @@ export function About() {
                   I have contributed to production codebases and delivered real-world client solutions.
                 </p>
                 <p>
-                  I maintain an active <strong className="text-white">328+ solved LeetCode portfolio</strong> with top-percentile sub-millisecond runtimes,
-                  mastery of 14 interview patterns (UMPIRE), and hold <strong className="text-white">30+ verified credentials</strong> from IBM SkillsBuild, Edunet, NPTEL IIT Roorkee, and GTU.
+                  I maintain an active{" "}
+                  <strong className="text-white">
+                    {LEETCODE_SNAPSHOT.totalSolved}+ solved LeetCode portfolio
+                  </strong>{" "}
+                  ({LEETCODE_SNAPSHOT.easySolved} Easy, {LEETCODE_SNAPSHOT.mediumSolved} Medium,{" "}
+                  {LEETCODE_SNAPSHOT.hardSolved} Hard) with a{" "}
+                  <strong className="text-white">{LEETCODE_SNAPSHOT.streak}-day streak</strong>,
+                  mastery of {PROFILE.counts.interviewPatterns} interview patterns (UMPIRE), and{" "}
+                  <strong className="text-white">{PROFILE.counts.certifications}+ verified credentials</strong>{" "}
+                  from IBM SkillsBuild, Edunet, NPTEL IIT Roorkee, and GTU.
                 </p>
               </div>
             </div>
@@ -197,10 +206,10 @@ export function About() {
             {/* Core Strengths — recruiter checklist */}
             <div>
               <div
-                className="rounded-2xl p-5"
+                className="glass-card rounded-2xl p-5"
                 style={{
-                  background: "rgba(21,21,21,0.8)",
-                  border: "1px solid rgba(255,255,255,0.07)",
+                  background: "var(--surface-card)",
+                  border: "1px solid var(--border-subtle)",
                 }}
               >
                 <p
@@ -227,12 +236,12 @@ export function About() {
             </div>
 
             {/* Stat bar — key numbers at a glance */}
-            <div className="grid grid-cols-4 gap-3">
+            <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
               {[
-                { value: "12+",  label: "Projects",       color: "#2563EB" },
-                { value: "328+", label: "DSA Solved",     color: "#F59E0B" },
-                { value: "3+",   label: "Internships",    color: "#7C3AED" },
-                { value: "30+",  label: "Certificates",   color: "#22C55E" },
+                { value: `${PROFILE.counts.projects}+`,  label: "Projects",       color: "#2563EB" },
+                { value: `${LEETCODE_SNAPSHOT.totalSolved}+`, label: "DSA Solved",     color: "#F59E0B" },
+                { value: `${PROFILE.counts.internships}+`,   label: "Internships",    color: "#7C3AED" },
+                { value: `${PROFILE.counts.certifications}+`,  label: "Certificates",   color: "#22C55E" },
               ].map(({ value, label, color }) => (
                 <motion.div
                   key={label}

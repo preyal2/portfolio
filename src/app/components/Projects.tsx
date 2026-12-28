@@ -1,16 +1,18 @@
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { SectionHeader } from "./SectionHeader";
-import { Github, ExternalLink, Star, Filter, ChevronDown, ChevronUp } from "lucide-react";
+import { Github, ExternalLink, Star, Filter, ChevronDown, ChevronUp, Search, X } from "lucide-react";
+import { LEETCODE_SNAPSHOT, PROFILE } from "../data/profile";
 
-type FilterType = "all" | "ai" | "ml" | "analytics" | "web" | "practice";
+type FilterType = "all" | "ai" | "ml" | "analytics" | "web" | "systems" | "practice";
 
-const filters: { id: FilterType; label: string }[] = [
-  { id: "all", label: "All Projects (12)" },
+const filterDefs: { id: FilterType; label: string }[] = [
+  { id: "all", label: "All Projects" },
   { id: "ai", label: "AI & Agents" },
   { id: "ml", label: "Machine Learning" },
   { id: "analytics", label: "Data Analytics" },
-  { id: "web", label: "Web & Systems" },
+  { id: "web", label: "Web & APIs" },
+  { id: "systems", label: "Systems & Networks" },
   { id: "practice", label: "DSA & Practice" },
 ];
 
@@ -21,6 +23,7 @@ interface Project {
   tags: FilterType[];
   tech: string[];
   live: string | null;
+  liveLabel?: string;
   github: string | null;
   featured: boolean;
   emoji: string;
@@ -185,6 +188,7 @@ const projects: Project[] = [
     tags: ["web"] as FilterType[],
     tech: ["React 18", "TypeScript", "Tailwind CSS 4", "Vite 6", "Framer Motion", "CI/CD"],
     live: "https://portfolio-preyal2s-projects.vercel.app",
+    liveLabel: "Vercel App",
     github: "https://github.com/preyal2/portfolio",
     featured: false,
     emoji: "🌐",
@@ -206,9 +210,10 @@ const projects: Project[] = [
     title: "Enterprise Campus Network Architecture & Simulation",
     description:
       "Modular Core, Distribution, and Access hierarchical enterprise campus network design featuring Router-on-a-Stick inter-VLAN routing, dynamic OSPF routing, DHCP pools, and extended Cisco IOS ACL traffic isolation.",
-    tags: ["web"] as FilterType[],
+    tags: ["systems"] as FilterType[],
     tech: ["Cisco IOS", "Packet Tracer (.pkt)", "MikroTik RouterOS", "802.1Q VLANs", "Multi-Area OSPF", "ACLs"],
     live: "https://github.com/preyal2/Campus-Network-Design-and-Implementation/blob/main/College%20Campus%20Network%20Design%20and%20Configuration.pdf",
+    liveLabel: "PDF Report",
     github: "https://github.com/preyal2/Campus-Network-Design-and-Implementation",
     featured: false,
     emoji: "🏫",
@@ -251,26 +256,27 @@ const projects: Project[] = [
   },
   {
     id: 10,
-    title: "Daily LeetCode Algorithmic Vault (328+ Solved)",
+    title: `Daily LeetCode Algorithmic Vault (${LEETCODE_SNAPSHOT.totalSolved}+ Solved)`,
     description:
-      "A curated algorithmic practice repository containing 328+ verified solutions (76 Easy, 183 Medium, 69 Hard) in Python 3.12 with sub-millisecond runtimes, optimal Big-O bounds, and automated LeetSync CI/CD synchronization.",
+      `A curated algorithmic practice repository containing ${LEETCODE_SNAPSHOT.totalSolved}+ verified solutions (${LEETCODE_SNAPSHOT.easySolved} Easy, ${LEETCODE_SNAPSHOT.mediumSolved} Medium, ${LEETCODE_SNAPSHOT.hardSolved} Hard) in Python 3.12 with a ${LEETCODE_SNAPSHOT.streak}-day active streak, ${LEETCODE_SNAPSHOT.acceptanceRate}% acceptance rate, and automated LeetSync CI/CD tracking.`,
     tags: ["practice"] as FilterType[],
     tech: ["Python 3.12", "LeetSync CI/CD", "Big-O Analysis", "Data Structures", "Algorithms", "DSA"],
-    live: "https://leetcode.com/u/preyal2/",
-    github: "https://github.com/preyal2/daily-leetcode",
+    live: PROFILE.urls.leetcode,
+    liveLabel: "LeetCode Profile",
+    github: PROFILE.urls.dailyLeetcode,
     featured: true,
     emoji: "⚡",
     gradient: "from-amber-500 via-yellow-500 to-orange-500",
     colorPrimary: "#F59E0B",
     colorSecondary: "#EA580C",
     keyFeatures: [
-      "328+ verified solutions spanning 76 Easy, 183 Medium, and 69 Hard problems with sub-millisecond execution times",
+      `${LEETCODE_SNAPSHOT.totalSolved}+ verified solutions spanning ${LEETCODE_SNAPSHOT.easySolved} Easy, ${LEETCODE_SNAPSHOT.mediumSolved} Medium, and ${LEETCODE_SNAPSHOT.hardSolved} Hard problems (Rank #${LEETCODE_SNAPSHOT.ranking.toLocaleString()})`,
+      `${LEETCODE_SNAPSHOT.streak}-day consecutive active coding streak with ${LEETCODE_SNAPSHOT.acceptanceRate}% accepted submission rate`,
       "Structured pattern matrix covering 8 domains: Two Pointers, Sliding Window, Linked Lists, Trees, DP, Backtracking, Graphs",
       "Continuous live LeetCode synchronization via LeetSync maintaining an active GitHub contribution streak",
-      "Annotated with formal time and space complexity proofs and edge case breakdowns",
     ],
     challenges:
-      "Consistently engineering optimal upper-bound asymptotic complexity solutions ($O(1)$ auxiliary space and $O(N)$ runtime).",
+      "Consistently engineering optimal upper-bound asymptotic complexity solutions (O(1) auxiliary space and O(N) runtime).",
     learning: ["Algorithmic Optimization", "Complexity Analysis", "CI/CD LeetSync", "Competitive Programming"],
   },
   {
@@ -338,7 +344,7 @@ function ProjectCard({ project }: { project: Project }) {
     >
       {/* Gradient banner */}
       <div
-        className={`h-28 w-full bg-gradient-to-br ${project.gradient} relative flex items-center justify-center flex-shrink-0`}
+        className={`h-28 w-full bg-gradient-to-br ${project.gradient} relative flex items-center justify-center flex-shrink-0 keep-white`}
       >
         {/* Subtle noise overlay on banner */}
         <div className="absolute inset-0 opacity-20" style={{
@@ -428,7 +434,7 @@ function ProjectCard({ project }: { project: Project }) {
           {project.tech.map((t) => (
             <span
               key={t}
-              className="px-2.5 py-1 rounded-full text-xs font-medium"
+              className="project-tag-pill px-2.5 py-1 rounded-full text-xs font-medium"
               style={{
                 background: `${project.colorPrimary}10`,
                 border: `1px solid ${project.colorPrimary}20`,
@@ -444,7 +450,7 @@ function ProjectCard({ project }: { project: Project }) {
         {/* Expand toggle */}
         <button
           onClick={() => setExpanded((v) => !v)}
-          className="flex items-center gap-1.5 text-xs font-semibold transition-colors duration-200 mb-3 self-start"
+          className="project-link-btn flex items-center gap-1.5 text-xs font-semibold transition-colors duration-200 mb-3 self-start"
           style={{ color: project.colorPrimary }}
         >
           {expanded ? (
@@ -549,14 +555,14 @@ function ProjectCard({ project }: { project: Project }) {
               href={project.live}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
+              className="keep-white flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
               style={{
                 background: `linear-gradient(135deg, ${project.colorPrimary}, ${project.colorSecondary})`,
                 boxShadow: `0 4px 15px ${project.colorPrimary}25`,
               }}
             >
               <ExternalLink className="w-4 h-4" />
-              Live Demo
+              {project.liveLabel || "Live Demo"}
             </a>
           )}
           {!project.github && !project.live && (
@@ -579,15 +585,42 @@ function ProjectCard({ project }: { project: Project }) {
 
 export function Projects() {
   const [active, setActive] = useState<FilterType>("all");
+  const [query, setQuery] = useState("");
 
-  const filtered =
-    active === "all" ? projects : projects.filter((p) => p.tags.includes(active));
+  const counts = useMemo(() => {
+    const map: Record<FilterType, number> = {
+      all: projects.length,
+      ai: 0,
+      ml: 0,
+      analytics: 0,
+      web: 0,
+      systems: 0,
+      practice: 0,
+    };
+    projects.forEach((p) => p.tags.forEach((t) => { map[t] += 1; }));
+    return map;
+  }, []);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return projects.filter((p) => {
+      const matchesTab = active === "all" || p.tags.includes(active);
+      if (!matchesTab) return false;
+      if (!q) return true;
+      return (
+        p.title.toLowerCase().includes(q) ||
+        p.description.toLowerCase().includes(q) ||
+        p.tech.some((t) => t.toLowerCase().includes(q)) ||
+        p.learning.some((l) => l.toLowerCase().includes(q))
+      );
+    });
+  }, [active, query]);
 
   return (
     <section
       id="projects"
-      className="relative section-padding overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #0D0D16 0%, #0A0A0A 100%)" }}
+      className="relative section-padding overflow-hidden portfolio-section-alt"
+      style={{ background: "var(--surface-alt)" }}
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
@@ -603,53 +636,115 @@ export function Projects() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-6">
         <SectionHeader
-          badge="12 Featured Repositories"
+          badge={`${projects.length} Featured Repositories`}
           title="Featured"
-          highlight="Projects (12)"
-          subtitle="Point-to-point production implementations spanning Generative AI agents, Machine Learning models, Exploratory Data Analytics, and full-stack systems."
+          highlight={`Projects (${projects.length})`}
+          subtitle="Production implementations spanning Generative AI agents, Machine Learning models, Exploratory Data Analytics, enterprise networking, and full-stack systems."
         />
 
+        {/* Search Bar */}
+        <div className="max-w-md mx-auto mb-6">
+          <div className="relative">
+            <Search className="w-4 h-4 text-[#71717A] absolute left-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <input
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Search by project, tech (Python, Gemini, Cisco...)"
+              aria-label="Search projects"
+              className="theme-input w-full pl-11 pr-10 py-2.5 rounded-full text-sm outline-none transition-all duration-200 focus:border-blue-500/50"
+              style={{
+                background: "var(--surface-subtle)",
+                border: "1px solid var(--border-subtle)",
+                color: "var(--ink-primary)",
+                fontFamily: "Inter,sans-serif",
+              }}
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label="Clear search"
+                className="absolute right-3 top-1/2 -translate-y-1/2 p-1 rounded-full text-[#71717A] hover:text-blue-400 transition-colors"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            )}
+          </div>
+        </div>
+
         {/* Filter Tabs */}
-        <div className="flex flex-wrap justify-center gap-2 mb-12">
-          <Filter className="w-4 h-4 text-[#A1A1AA] self-center mr-1" />
-          {filters.map(({ id, label }) => (
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-4 max-w-6xl mx-auto">
+          <Filter className="w-4 h-4 text-[#A1A1AA] mr-0.5 flex-shrink-0" />
+          {filterDefs.map(({ id, label }) => (
             <button
               key={id}
               onClick={() => setActive(id)}
-              className="px-5 py-2 rounded-full text-sm font-medium transition-all duration-300"
+              className={`whitespace-nowrap flex-shrink-0 px-3.5 py-1.5 rounded-full text-xs sm:text-[13px] font-medium transition-all duration-300 ${active === id ? "keep-white" : "theme-chip"}`}
               style={{
                 background:
                   active === id
                     ? "linear-gradient(135deg,#2563EB,#7C3AED)"
-                    : "rgba(255,255,255,0.04)",
+                    : "var(--surface-subtle)",
                 border:
                   active === id
                     ? "1px solid transparent"
-                    : "1px solid rgba(255,255,255,0.08)",
-                color: active === id ? "#FFFFFF" : "#A1A1AA",
+                    : "1px solid var(--border-subtle)",
+                color: active === id ? "#FFFFFF" : "var(--ink-secondary)",
                 boxShadow:
                   active === id ? "0 4px 20px rgba(37,99,235,0.3)" : "none",
               }}
             >
-              {label}
+              {label}{" "}
+              <span className="opacity-75 text-[11px]">({counts[id]})</span>
             </button>
           ))}
         </div>
 
+        <p
+          className="text-center text-xs text-[#71717A] mb-10"
+          style={{ fontFamily: "JetBrains Mono,monospace" }}
+        >
+          Showing {filtered.length} of {projects.length} repositories
+        </p>
+
         {/* Projects Grid */}
         <AnimatePresence mode="wait">
-          <motion.div
-            key={active}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.25 }}
-            className="grid md:grid-cols-2 gap-6"
-          >
-            {filtered.map((project) => (
-              <ProjectCard key={project.id} project={project} />
-            ))}
-          </motion.div>
+          {filtered.length > 0 ? (
+            <motion.div
+              key={`${active}-${query}`}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              className="grid md:grid-cols-2 gap-6"
+            >
+              {filtered.map((project) => (
+                <ProjectCard key={project.id} project={project} />
+              ))}
+            </motion.div>
+          ) : (
+            <motion.div
+              key="empty"
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0 }}
+              className="glass-card rounded-2xl p-10 text-center max-w-md mx-auto"
+            >
+              <p className="text-white font-semibold mb-2">No matching projects</p>
+              <p className="text-[#A1A1AA] text-sm mb-5">
+                No repositories matched &ldquo;{query}&rdquo; in this category.
+              </p>
+              <button
+                type="button"
+                onClick={() => { setQuery(""); setActive("all"); }}
+                className="keep-white px-5 py-2 rounded-full text-xs font-semibold text-white"
+                style={{ background: "linear-gradient(135deg,#2563EB,#7C3AED)" }}
+              >
+                Reset Filters
+              </button>
+            </motion.div>
+          )}
         </AnimatePresence>
 
         {/* View All on GitHub */}
@@ -661,14 +756,14 @@ export function Projects() {
           className="text-center mt-12"
         >
           <a
-            href="https://github.com/preyal2"
+            href={PROFILE.urls.github}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-3 px-8 py-3.5 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
+            className="theme-chip inline-flex items-center gap-3 px-8 py-3.5 rounded-full text-sm font-semibold transition-all duration-300 hover:-translate-y-1"
             style={{
-              background: "rgba(255,255,255,0.04)",
-              border: "1px solid rgba(255,255,255,0.1)",
-              color: "#FFFFFF",
+              background: "var(--surface-subtle)",
+              border: "1px solid var(--border-strong)",
+              color: "var(--ink-primary)",
             }}
           >
             <Github className="w-4 h-4" />

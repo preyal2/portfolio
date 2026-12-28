@@ -1,24 +1,25 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { motion } from "motion/react";
 import {
-  ArrowDown, Github, Linkedin, Mail, ExternalLink,
+  ArrowDown, Github, Linkedin, Mail, Trophy,
   Download, Sparkles, Brain, Code2,
 } from "lucide-react";
 import { ImageWithFallback } from "./figma/ImageWithFallback";
+import { LEETCODE_SNAPSHOT, PROFILE } from "../data/profile";
 
 const roles = [
   "Data Analytics & ML Engineer",
   "Generative AI & Agent Builder",
   "Full-Stack Software Developer",
-  "328+ Solved LeetCode Solutions",
+  `${LEETCODE_SNAPSHOT.totalSolved}+ Solved LeetCode Solutions`,
   "Systems & Cloud Architect",
   "Computer Engineering Student",
 ];
 
 // Only 2 subtle floating icons — clean and minimal
 const floatingIcons = [
-  { Icon: Brain, color: "#2563EB", x: "7%", y: "25%", delay: 0, size: 24 },
-  { Icon: Code2, color: "#38BDF8", x: "88%", y: "60%", delay: 1, size: 22 },
+  { Icon: Brain, color: "#2563EB", x: "3%", y: "20%", delay: 0, size: 22 },
+  { Icon: Code2, color: "#38BDF8", x: "93%", y: "62%", delay: 1, size: 20 },
 ];
 
 function RoleTyper({ roles }: { roles: string[] }) {
@@ -75,8 +76,8 @@ export function Hero({ onHireMeClick }: HeroProps) {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden"
-      style={{ background: "#0A0A0A" }}
+      className="relative min-h-screen flex items-center justify-center overflow-hidden portfolio-section"
+      style={{ background: "var(--surface-page)" }}
     >
       {/* Subtle background accents */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
@@ -99,11 +100,11 @@ export function Hero({ onHireMeClick }: HeroProps) {
         {/* Subtle dot grid */}
         <div className="absolute inset-0 dot-pattern opacity-20" />
 
-        {/* 2 minimal floating icons */}
+        {/* 2 minimal floating icons (wide viewports only so they never overlap headline) */}
         {floatingIcons.map(({ Icon, color, x, y, delay, size }, i) => (
           <motion.div
             key={i}
-            className="absolute"
+            className="hidden 2xl:block absolute"
             style={{ left: x, top: y }}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -141,9 +142,9 @@ export function Hero({ onHireMeClick }: HeroProps) {
             transition={{ duration: 0.5, delay: 0.2 }}
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold mb-8 tracking-wide"
             style={{
-              background: "rgba(37,99,235,0.1)",
-              border: "1px solid rgba(37,99,235,0.22)",
-              color: "#93C5FD",
+              background: "var(--badge-blue-bg)",
+              border: "1px solid var(--badge-blue-border)",
+              color: "var(--badge-blue-ink)",
               fontFamily: "JetBrains Mono, monospace",
             }}
           >
@@ -182,7 +183,7 @@ export function Hero({ onHireMeClick }: HeroProps) {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.55 }}
-            className="text-2xl md:text-3xl mb-6 h-10 flex items-center gap-3"
+            className="text-xl sm:text-2xl md:text-3xl mb-6 min-h-10 flex items-center gap-3"
             style={{ fontFamily: "Poppins, sans-serif" }}
           >
             <div
@@ -201,8 +202,9 @@ export function Hero({ onHireMeClick }: HeroProps) {
             style={{ fontFamily: "Inter, sans-serif" }}
           >
             Transforming raw data into predictive intelligence, engineering autonomous AI agents
-            with Google Gemini 3.8 Flash, and architecting resilient full-stack systems with 328+
-            solved algorithmic challenges.
+            with Google Gemini 3.8 Flash, and architecting resilient full-stack systems with{" "}
+            {LEETCODE_SNAPSHOT.totalSolved}+ solved algorithmic challenges and a{" "}
+            {LEETCODE_SNAPSHOT.streak}-day LeetCode streak.
           </motion.p>
 
           {/* CTA Buttons */}
@@ -214,7 +216,7 @@ export function Hero({ onHireMeClick }: HeroProps) {
           >
             <button
               onClick={onHireMeClick}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-white text-sm relative overflow-hidden group hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all duration-300 hover:-translate-y-0.5"
+              className="keep-white inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-bold text-white text-sm relative overflow-hidden group hover:shadow-[0_0_20px_rgba(16,185,129,0.3)] transition-all duration-300 hover:-translate-y-0.5"
               style={{
                 background: "linear-gradient(135deg, #10B981, #059669)",
                 border: "1px solid rgba(16,185,129,0.25)",
@@ -226,7 +228,7 @@ export function Hero({ onHireMeClick }: HeroProps) {
 
             <button
               onClick={() => scrollTo("#projects")}
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm relative overflow-hidden group"
+              className="keep-white inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm relative overflow-hidden group"
               style={{ background: "linear-gradient(135deg,#2563EB,#7C3AED)" }}
             >
               <span className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -237,10 +239,10 @@ export function Hero({ onHireMeClick }: HeroProps) {
             <a
               href="/resume.pdf"
               download
-              className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5"
+              className="theme-chip inline-flex items-center gap-2 px-7 py-3.5 rounded-full font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5"
               style={{
-                background: "rgba(255,255,255,0.05)",
-                border: "1px solid rgba(255,255,255,0.12)",
+                background: "var(--surface-subtle)",
+                border: "1px solid var(--border-strong)",
               }}
             >
               <Download className="w-4 h-4" />
@@ -258,39 +260,39 @@ export function Hero({ onHireMeClick }: HeroProps) {
             {[
               {
                 icon: Github,
-                href: "https://github.com/preyal2",
+                href: PROFILE.urls.github,
                 label: "GitHub",
               },
               {
                 icon: Linkedin,
-                href: "https://www.linkedin.com/in/preyalmodi",
+                href: PROFILE.urls.linkedin,
                 label: "LinkedIn",
               },
               {
-                icon: Mail,
-                href: "mailto:modipreyal@gmail.com",
-                label: "Email",
+                icon: Trophy,
+                href: PROFILE.urls.leetcode,
+                label: "LeetCode",
               },
               {
-                icon: ExternalLink,
-                href: "https://preyal1portfolio.netlify.app/",
-                label: "Portfolio",
+                icon: Mail,
+                href: `mailto:${PROFILE.email}`,
+                label: "Email",
               },
             ].map(({ icon: Icon, href, label }) => (
               <a
                 key={label}
                 href={href}
                 target={href.startsWith("mailto") ? undefined : "_blank"}
-                rel="noopener noreferrer"
+                rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                 aria-label={label}
                 title={label}
-                className="group w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40"
+                className="theme-chip group w-11 h-11 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:border-blue-500/40"
                 style={{
-                  background: "rgba(255,255,255,0.04)",
-                  border: "1px solid rgba(255,255,255,0.08)",
+                  background: "var(--surface-subtle)",
+                  border: "1px solid var(--border-subtle)",
                 }}
               >
-                <Icon className="w-4 h-4 text-[#A1A1AA] group-hover:text-white transition-colors duration-300" />
+                <Icon className="w-4 h-4 text-[#A1A1AA] group-hover:text-blue-400 transition-colors duration-300" />
               </a>
             ))}
           </motion.div>
@@ -341,9 +343,9 @@ export function Hero({ onHireMeClick }: HeroProps) {
               initial={{ opacity: 0, x: -30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 1.1 }}
-              className="absolute -left-10 top-16 px-4 py-3 rounded-2xl animate-float-slow"
+              className="theme-float-chip hidden sm:block absolute -left-10 top-16 px-4 py-3 rounded-2xl animate-float-slow"
               style={{
-                background: "rgba(10,10,10,0.85)",
+                background: "var(--surface-chip)",
                 border: "1px solid rgba(37,99,235,0.28)",
                 backdropFilter: "blur(12px)",
                 boxShadow: "0 0 24px rgba(37,99,235,0.12)",
@@ -354,7 +356,7 @@ export function Hero({ onHireMeClick }: HeroProps) {
                 className="text-white font-bold text-sm"
                 style={{ fontFamily: "Poppins,sans-serif" }}
               >
-                3+ Completed ✓
+                {PROFILE.counts.internships}+ Completed ✓
               </p>
             </motion.div>
 
@@ -362,9 +364,9 @@ export function Hero({ onHireMeClick }: HeroProps) {
               initial={{ opacity: 0, x: 30 }}
               animate={{ opacity: 1, x: 0 }}
               transition={{ delay: 1.2 }}
-              className="absolute -right-10 bottom-20 px-4 py-3 rounded-2xl animate-float"
+              className="theme-float-chip hidden sm:block absolute -right-10 bottom-20 px-4 py-3 rounded-2xl animate-float"
               style={{
-                background: "rgba(10,10,10,0.85)",
+                background: "var(--surface-chip)",
                 border: "1px solid rgba(124,58,237,0.28)",
                 backdropFilter: "blur(12px)",
                 boxShadow: "0 0 24px rgba(124,58,237,0.12)",
@@ -376,7 +378,7 @@ export function Hero({ onHireMeClick }: HeroProps) {
                 className="text-white font-bold text-sm"
                 style={{ fontFamily: "Poppins,sans-serif" }}
               >
-                30+ Verified Badges
+                {PROFILE.counts.certifications}+ Verified Badges
               </p>
             </motion.div>
 
@@ -384,9 +386,9 @@ export function Hero({ onHireMeClick }: HeroProps) {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 1.3 }}
-              className="absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full whitespace-nowrap"
+              className="theme-float-chip absolute -bottom-4 left-1/2 -translate-x-1/2 px-4 py-2 rounded-full whitespace-nowrap"
               style={{
-                background: "rgba(10,10,10,0.88)",
+                background: "var(--surface-chip)",
                 border: "1px solid rgba(56,189,248,0.28)",
                 backdropFilter: "blur(12px)",
                 boxShadow: "0 0 24px rgba(56,189,248,0.12)",
@@ -396,7 +398,7 @@ export function Hero({ onHireMeClick }: HeroProps) {
                 className="text-sky-400 text-xs font-semibold"
                 style={{ fontFamily: "JetBrains Mono, monospace" }}
               >
-                🔥 328+ Solved DSA (Top Runtimes)
+                🔥 {LEETCODE_SNAPSHOT.totalSolved}+ DSA · {LEETCODE_SNAPSHOT.streak}d Streak
               </p>
             </motion.div>
           </div>

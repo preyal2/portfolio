@@ -88,6 +88,24 @@
   --sidebar-primary-foreground: #ffffff;
   --sidebar-accent: rgba(255, 255, 255, 0.05);
   --sidebar-accent-foreground: #FFFFFF;
+  /* Semantic theme surfaces (dark default) */
+  --surface-page: #0A0A0A;
+  --surface-alt: #0D0D16;
+  --surface-card: rgba(21, 21, 21, 0.82);
+  --surface-elevated: #0D0D14;
+  --surface-subtle: rgba(255, 255, 255, 0.04);
+  --surface-chip: rgba(10, 10, 14, 0.9);
+  --surface-nav: rgba(9, 9, 11, 0.88);
+  --surface-footer: linear-gradient(180deg, #09090B 0%, #050507 100%);
+  --ink-primary: #FFFFFF;
+  --ink-secondary: #A1A1AA;
+  --ink-muted: #71717A;
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.14);
+  --badge-blue-bg: rgba(37, 99, 235, 0.1);
+  --badge-blue-border: rgba(37, 99, 235, 0.24);
+  --badge-blue-ink: #93C5FD;
+
   /* Light Theme Variables — Luxury White Base */
   --light-bg: #FFFFFF;
   --light-bg-secondary: #F8FAFC;
@@ -210,13 +228,14 @@
   }
 
   button {
-    cursor: none;
     font-family: 'Inter', sans-serif;
     font-weight: 500;
   }
 
-  a {
-    cursor: none;
+  @media (hover: hover) and (pointer: fine) {
+    button, a {
+      cursor: none;
+    }
   }
 }
 
@@ -683,6 +702,100 @@
   background: rgba(20, 184, 166, 0.08);
   border: 1px solid rgba(20, 184, 166, 0.25);
   color: #0D9488;
+}
+
+/* Light Theme Overrides — Luxury White Aesthetic */
+html.light-theme {
+  --surface-page: #FFFFFF;
+  --surface-alt: #F8FAFC;
+  --surface-card: #FFFFFF;
+  --surface-elevated: #FFFFFF;
+  --surface-subtle: rgba(15, 23, 42, 0.04);
+  --surface-chip: rgba(255, 255, 255, 0.94);
+  --surface-nav: rgba(255, 255, 255, 0.9);
+  --surface-footer: linear-gradient(180deg, #F8FAFC 0%, #F1F5F9 100%);
+  --ink-primary: #0F172A;
+  --ink-secondary: #475569;
+  --ink-muted: #64748B;
+  --border-subtle: rgba(15, 23, 42, 0.09);
+  --border-strong: rgba(15, 23, 42, 0.16);
+  --badge-blue-bg: rgba(37, 99, 235, 0.08);
+  --badge-blue-border: rgba(37, 99, 235, 0.24);
+  --badge-blue-ink: #1D4ED8;
+  color-scheme: light;
+}
+
+html.light-theme body {
+  background-color: var(--surface-page);
+  color: var(--ink-primary);
+}
+
+html.light-theme h1,
+html.light-theme h2,
+html.light-theme h3,
+html.light-theme h4,
+html.light-theme h5,
+html.light-theme h6 {
+  color: var(--ink-primary);
+}
+
+html.light-theme .glass-card {
+  background: var(--surface-card);
+  border-color: var(--border-subtle);
+  box-shadow: var(--light-card-shadow);
+}
+
+html.light-theme .glass-card-hover:hover {
+  background: #FFFFFF;
+  box-shadow: var(--light-card-hover-shadow);
+}
+
+html.light-theme .dot-pattern {
+  background-image: radial-gradient(circle, rgba(15, 23, 42, 0.08) 1px, transparent 1px);
+}
+
+html.light-theme .grid-pattern {
+  background-image:
+    linear-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+}
+
+html.light-theme :is(.portfolio-section, .portfolio-section-alt, .theme-nav, .theme-modal, .theme-footer, .theme-banner, .theme-float-chip) .text-white:not(.keep-white):not(.keep-white *) {
+  color: #0F172A;
+}
+
+html.light-theme :is(.portfolio-section, .portfolio-section-alt, .theme-nav, .theme-modal, .theme-footer, .theme-banner, .theme-float-chip) .text-\[\#A1A1AA\]:not(.keep-white *) {
+  color: #475569;
+}
+
+html.light-theme :is(.portfolio-section, .portfolio-section-alt, .theme-nav, .theme-modal, .theme-footer, .theme-banner, .theme-float-chip) .text-\[\#71717A\]:not(.keep-white *),
+html.light-theme :is(.portfolio-section, .portfolio-section-alt, .theme-nav, .theme-modal, .theme-footer, .theme-banner, .theme-float-chip) .text-\[\#8E8E93\]:not(.keep-white *) {
+  color: #64748B;
+}
+
+html.light-theme :is(.portfolio-section, .portfolio-section-alt, .theme-modal) .text-\[\#E4E4E7\]:not(.keep-white *) {
+  color: #1E293B;
+}
+
+html.light-theme .theme-chip {
+  color: #0F172A !important;
+}
+
+html.light-theme .theme-input::placeholder {
+  color: #64748B;
+}
+
+html.light-theme .project-tag-pill,
+html.light-theme .project-link-btn {
+  filter: saturate(1.15) brightness(0.74);
+}
+
+html.light-theme .theme-float-chip .text-sky-400 {
+  color: #0369A1;
+}
+
+html.light-theme ::-webkit-scrollbar-track {
+  background: #F1F5F9;
 }
 
 /* Dot pattern */

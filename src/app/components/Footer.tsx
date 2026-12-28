@@ -1,11 +1,13 @@
 import { motion } from "motion/react";
-import { Github, Linkedin, Mail, ExternalLink, Heart, Code2, ArrowUp } from "lucide-react";
+import { Github, Linkedin, Mail, ExternalLink, Heart, Code2, ArrowUp, Trophy } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
 const socialLinks = [
-  { icon: Github,      href: "https://github.com/preyal2",                   label: "GitHub",    color: "#FFFFFF" },
-  { icon: Linkedin,    href: "https://www.linkedin.com/in/preyalmodi",        label: "LinkedIn",  color: "#60A5FA" },
-  { icon: Mail,        href: "mailto:modipreyal@gmail.com",                    label: "Email",     color: "#A78BFA" },
-  { icon: ExternalLink,href: "https://preyal1portfolio.netlify.app/",          label: "Portfolio", color: "#34D399" },
+  { icon: Github,       href: PROFILE.urls.github,          label: "GitHub",    color: "#38BDF8" },
+  { icon: Linkedin,     href: PROFILE.urls.linkedin,        label: "LinkedIn",  color: "#60A5FA" },
+  { icon: Trophy,       href: PROFILE.urls.leetcode,        label: "LeetCode",  color: "#F59E0B" },
+  { icon: Mail,         href: `mailto:${PROFILE.email}`,    label: "Email",     color: "#A78BFA" },
+  { icon: ExternalLink, href: PROFILE.urls.portfolio,       label: "Portfolio", color: "#34D399" },
 ];
 
 const quickLinks = [
@@ -14,6 +16,7 @@ const quickLinks = [
   { label: "Skills", href: "#skills" },
   { label: "Experience", href: "#experience" },
   { label: "Projects", href: "#projects" },
+  { label: "GitHub", href: "#github" },
   { label: "LeetCode", href: "#coding" },
   { label: "Certificates", href: "#certificates" },
   { label: "Education", href: "#education" },
@@ -25,10 +28,10 @@ export function Footer() {
 
   return (
     <footer
-      className="relative overflow-hidden pt-16 pb-8"
+      className="relative overflow-hidden pt-16 pb-8 theme-footer"
       style={{
-        background: "linear-gradient(180deg, #09090B 0%, #050507 100%)",
-        borderTop: "1px solid rgba(255,255,255,0.06)",
+        background: "var(--surface-footer)",
+        borderTop: "1px solid var(--border-subtle)",
       }}
     >
       {/* Background */}
@@ -45,7 +48,7 @@ export function Footer() {
           {/* Brand */}
           <div>
             <div className="flex items-center gap-3 mb-4">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-500 flex items-center justify-center">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-blue-500 via-violet-500 to-cyan-500 flex items-center justify-center keep-white">
                 <Code2 className="w-5 h-5 text-white" />
               </div>
               <span className="font-bold text-xl text-white" style={{ fontFamily: "Poppins,sans-serif" }}>
@@ -55,18 +58,18 @@ export function Footer() {
             <p className="text-[#A1A1AA] text-sm leading-relaxed mb-4">
               Data Analytics &amp; ML Engineer | Generative AI &amp; Autonomous Agents | Scalable Software Developer — building the future one commit at a time.
             </p>
-            <div className="flex gap-3">
+            <div className="flex flex-wrap gap-3">
               {socialLinks.map(({ icon: Icon, href, label, color }) => (
                 <a
                   key={label}
                   href={href}
                   target={href.startsWith("mailto") ? undefined : "_blank"}
-                  rel="noopener noreferrer"
+                  rel={href.startsWith("mailto") ? undefined : "noopener noreferrer"}
                   aria-label={label}
                   className="w-9 h-9 rounded-xl flex items-center justify-center transition-all duration-300 hover:-translate-y-1 hover:scale-110"
                   style={{
-                    background: "rgba(255,255,255,0.04)",
-                    border: "1px solid rgba(255,255,255,0.08)",
+                    background: "var(--surface-subtle)",
+                    border: "1px solid var(--border-subtle)",
                     color,
                   }}
                   title={label}
@@ -101,24 +104,24 @@ export function Footer() {
               Let's Connect
             </h4>
             <p className="text-[#A1A1AA] text-sm leading-relaxed mb-4">
-              Open to internships, collaborations, and interesting conversations about AI and tech.
+              Open to internships, full-time roles, and conversations about Data Analytics, ML, and AI agents.
             </p>
             <a
-              href="mailto:modipreyal@gmail.com"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
+              href={`mailto:${PROFILE.email}`}
+              className="keep-white inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
               style={{
                 background: "linear-gradient(135deg,#2563EB,#7C3AED)",
                 boxShadow: "0 4px 15px rgba(37,99,235,0.25)",
               }}
             >
               <Mail className="w-4 h-4" />
-              modipreyal@gmail.com
+              {PROFILE.email}
             </a>
           </div>
         </div>
 
         {/* Divider */}
-        <div className="h-px w-full mb-8" style={{ background: "linear-gradient(90deg, transparent, rgba(255,255,255,0.08), transparent)" }} />
+        <div className="h-px w-full mb-8" style={{ background: "linear-gradient(90deg, transparent, var(--border-strong), transparent)" }} />
 
         {/* Bottom Row */}
         <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
@@ -129,16 +132,16 @@ export function Footer() {
             className="text-[#71717A] text-sm text-center sm:text-left"
             style={{ fontFamily: "Inter,sans-serif" }}
           >
-            Designed & Developed with{" "}
+            Designed &amp; Developed with{" "}
             <Heart className="w-3.5 h-3.5 inline text-red-400 fill-current" />{" "}
             by{" "}
-            <span className="gradient-text font-semibold">Preyal Modi</span>
+            <span className="gradient-text font-semibold">{PROFILE.name}</span>
             {" "} · © {new Date().getFullYear()} All Rights Reserved
           </motion.p>
 
           <div className="flex items-center gap-4">
             <p className="text-[#71717A] text-xs" style={{ fontFamily: "JetBrains Mono,monospace" }}>
-              React + Vite + TypeScript + Tailwind
+              React 18 · TypeScript · Vite 6 · Tailwind 4
             </p>
             <button
               onClick={scrollToTop}

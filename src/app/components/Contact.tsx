@@ -2,29 +2,30 @@ import { useState, useRef } from "react";
 import { motion } from "motion/react";
 import { SectionHeader } from "./SectionHeader";
 import {
-  Mail, Phone, MapPin, Github, Linkedin, ExternalLink,
+  Mail, Phone, MapPin, Github, Linkedin, ExternalLink, Trophy,
   Send, Download, Loader2, CheckCircle, AlertCircle,
 } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
 const contactInfo = [
   {
     icon: Mail,
     label: "Email",
-    value: "modipreyal@gmail.com",
-    href: "mailto:modipreyal@gmail.com",
+    value: PROFILE.email,
+    href: `mailto:${PROFILE.email}`,
     color: "#2563EB",
   },
   {
     icon: Phone,
     label: "Phone",
-    value: "+91 9104830813",
-    href: "tel:+919104830813",
+    value: PROFILE.phone,
+    href: PROFILE.phoneHref,
     color: "#10B981",
   },
   {
     icon: MapPin,
     label: "Location",
-    value: "Mehsana, Gujarat, India",
+    value: PROFILE.location,
     href: null,
     color: "#8B5CF6",
   },
@@ -32,26 +33,33 @@ const contactInfo = [
     icon: Github,
     label: "GitHub",
     value: "github.com/preyal2",
-    href: "https://github.com/preyal2",
+    href: PROFILE.urls.github,
     color: "#A1A1AA",
   },
   {
     icon: Linkedin,
     label: "LinkedIn",
     value: "linkedin.com/in/preyalmodi",
-    href: "https://www.linkedin.com/in/preyalmodi",
+    href: PROFILE.urls.linkedin,
     color: "#60A5FA",
+  },
+  {
+    icon: Trophy,
+    label: "LeetCode",
+    value: "leetcode.com/u/preyal2",
+    href: PROFILE.urls.leetcode,
+    color: "#F59E0B",
   },
   {
     icon: ExternalLink,
     label: "Portfolio",
-    value: "preyal1portfolio.netlify.app",
-    href: "https://preyal1portfolio.netlify.app/",
+    value: "portfolio-preyal2s-projects.vercel.app",
+    href: PROFILE.urls.portfolio,
     color: "#38BDF8",
   },
 ];
 
-type Status = "idle" | "sending" | "success" | "error";
+type Status = "idle" | "sending" | "success" | "mailto" | "error";
 
 export function Contact() {
   const formRef = useRef<HTMLFormElement>(null);
@@ -69,7 +77,6 @@ export function Contact() {
     setStatus("sending");
 
     try {
-      // Using Web3Forms (free, no backend needed)
       const res = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
@@ -87,30 +94,29 @@ export function Contact() {
       if (data.success) {
         setStatus("success");
         setForm({ name: "", email: "", subject: "", message: "" });
-        setTimeout(() => setStatus("idle"), 4000);
+        setTimeout(() => setStatus("idle"), 4500);
       } else {
         throw new Error("Form submission failed");
       }
     } catch {
-      // Fallback: open email client
+      // Honest fallback: open email client with pre-filled content
       const subject = encodeURIComponent(form.subject || "Portfolio Contact");
       const body = encodeURIComponent(
         `Name: ${form.name}\nEmail: ${form.email}\n\n${form.message}`
       );
-      window.location.href = `mailto:modipreyal@gmail.com?subject=${subject}&body=${body}`;
-      setStatus("success");
-      setForm({ name: "", email: "", subject: "", message: "" });
-      setTimeout(() => setStatus("idle"), 4000);
+      window.location.href = `mailto:${PROFILE.email}?subject=${subject}&body=${body}`;
+      setStatus("mailto");
+      setTimeout(() => setStatus("idle"), 5000);
     }
   };
 
-  const inputStyle = {
+  const inputStyle: React.CSSProperties = {
     width: "100%",
     padding: "0.85rem 1.1rem",
     borderRadius: "0.75rem",
-    background: "rgba(255,255,255,0.04)",
-    border: "1px solid rgba(255,255,255,0.08)",
-    color: "#FFFFFF",
+    background: "var(--surface-subtle)",
+    border: "1px solid var(--border-subtle)",
+    color: "var(--ink-primary)",
     fontSize: "0.9rem",
     fontFamily: "Inter,sans-serif",
     outline: "none",
@@ -125,8 +131,8 @@ export function Contact() {
   return (
     <section
       id="contact"
-      className="relative section-padding overflow-hidden"
-      style={{ background: "#0A0A0A" }}
+      className="relative section-padding overflow-hidden portfolio-section"
+      style={{ background: "var(--surface-page)" }}
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
@@ -142,7 +148,7 @@ export function Contact() {
           badge="Get In Touch"
           title="Let's"
           highlight="Connect"
-          subtitle="Open to internships, collaborations, and exciting opportunities."
+          subtitle="Open to internships, full-time roles, research collaborations, and exciting engineering projects."
         />
 
         <div className="grid lg:grid-cols-2 gap-10">
@@ -157,7 +163,7 @@ export function Contact() {
               Ready to <span className="gradient-text">collaborate?</span>
             </h3>
             <p className="text-[#A1A1AA] leading-relaxed mb-8">
-              Whether you have a project in mind, want to discuss AI, or just want to say hello — my inbox is always open!
+              Whether you have a role, project idea, or want to discuss Data Analytics, ML, or AI agents — my inbox is always open.
             </p>
 
             {/* Contact cards */}
@@ -167,7 +173,7 @@ export function Contact() {
                   key={label}
                   whileHover={{ x: 4 }}
                   className="glass-card rounded-xl p-4 flex items-center gap-4 group"
-                  style={{ border: `1px solid ${color}15` }}
+                  style={{ border: `1px solid ${color}20` }}
                 >
                   <div
                     className="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0"
@@ -181,7 +187,7 @@ export function Contact() {
                       <a
                         href={href}
                         target={href.startsWith("mailto") || href.startsWith("tel") ? undefined : "_blank"}
-                        rel="noopener noreferrer"
+                        rel={href.startsWith("mailto") || href.startsWith("tel") ? undefined : "noopener noreferrer"}
                         className="text-white text-sm font-medium hover:text-blue-400 transition-colors truncate block"
                         style={{ fontFamily: "JetBrains Mono,monospace" }}
                       >
@@ -202,18 +208,18 @@ export function Contact() {
               <a
                 href="/resume.pdf"
                 download
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5"
+                className="keep-white inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5"
                 style={{ background: "linear-gradient(135deg,#2563EB,#7C3AED)", boxShadow: "0 4px 15px rgba(37,99,235,0.3)" }}
               >
                 <Download className="w-4 h-4" />
                 Download Resume
               </a>
               <a
-                href="https://github.com/preyal2"
+                href={PROFILE.urls.github}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5"
-                style={{ background: "rgba(255,255,255,0.05)", border: "1px solid rgba(255,255,255,0.1)" }}
+                className="theme-chip inline-flex items-center gap-2 px-5 py-2.5 rounded-full font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5"
+                style={{ background: "var(--surface-subtle)", border: "1px solid var(--border-strong)" }}
               >
                 <Github className="w-4 h-4" />
                 GitHub
@@ -235,7 +241,7 @@ export function Contact() {
             >
               <div className="grid sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-white text-sm font-medium mb-1.5" style={{ fontFamily: "Inter,sans-serif" }}>
+                  <label htmlFor="contact-name" className="block text-white text-sm font-medium mb-1.5" style={{ fontFamily: "Inter,sans-serif" }}>
                     Name <span className="text-blue-400">*</span>
                   </label>
                   <input
@@ -246,16 +252,17 @@ export function Contact() {
                     value={form.name}
                     onChange={handleChange}
                     placeholder="Your name"
+                    className="theme-input"
                     style={inputStyle}
                     onFocus={(e) => Object.assign(e.target.style, inputFocusStyle)}
                     onBlur={(e) => {
-                      e.target.style.borderColor = "rgba(255,255,255,0.08)";
+                      e.target.style.borderColor = "var(--border-subtle)";
                       e.target.style.boxShadow = "none";
                     }}
                   />
                 </div>
                 <div>
-                  <label className="block text-white text-sm font-medium mb-1.5">
+                  <label htmlFor="contact-email" className="block text-white text-sm font-medium mb-1.5">
                     Email <span className="text-blue-400">*</span>
                   </label>
                   <input
@@ -266,10 +273,11 @@ export function Contact() {
                     value={form.email}
                     onChange={handleChange}
                     placeholder="your@email.com"
+                    className="theme-input"
                     style={inputStyle}
                     onFocus={(e) => Object.assign(e.target.style, inputFocusStyle)}
                     onBlur={(e) => {
-                      e.target.style.borderColor = "rgba(255,255,255,0.08)";
+                      e.target.style.borderColor = "var(--border-subtle)";
                       e.target.style.boxShadow = "none";
                     }}
                   />
@@ -277,7 +285,7 @@ export function Contact() {
               </div>
 
               <div>
-                <label className="block text-white text-sm font-medium mb-1.5">
+                <label htmlFor="contact-subject" className="block text-white text-sm font-medium mb-1.5">
                   Subject <span className="text-blue-400">*</span>
                 </label>
                 <input
@@ -288,17 +296,18 @@ export function Contact() {
                   value={form.subject}
                   onChange={handleChange}
                   placeholder="What's on your mind?"
+                  className="theme-input"
                   style={inputStyle}
                   onFocus={(e) => Object.assign(e.target.style, inputFocusStyle)}
                   onBlur={(e) => {
-                    e.target.style.borderColor = "rgba(255,255,255,0.08)";
+                    e.target.style.borderColor = "var(--border-subtle)";
                     e.target.style.boxShadow = "none";
                   }}
                 />
               </div>
 
               <div>
-                <label className="block text-white text-sm font-medium mb-1.5">
+                <label htmlFor="contact-message" className="block text-white text-sm font-medium mb-1.5">
                   Message <span className="text-blue-400">*</span>
                 </label>
                 <textarea
@@ -309,10 +318,11 @@ export function Contact() {
                   value={form.message}
                   onChange={handleChange}
                   placeholder="Tell me about your project or opportunity..."
+                  className="theme-input"
                   style={{ ...inputStyle, resize: "vertical", minHeight: "120px" }}
                   onFocus={(e) => Object.assign(e.target.style, { ...inputFocusStyle, resize: "vertical", minHeight: "120px" })}
                   onBlur={(e) => {
-                    e.target.style.borderColor = "rgba(255,255,255,0.08)";
+                    e.target.style.borderColor = "var(--border-subtle)";
                     e.target.style.boxShadow = "none";
                   }}
                 />
@@ -325,8 +335,18 @@ export function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-2 text-emerald-400 text-sm"
                 >
-                  <CheckCircle className="w-4 h-4" />
+                  <CheckCircle className="w-4 h-4 flex-shrink-0" />
                   Message sent! I'll get back to you soon.
+                </motion.div>
+              )}
+              {status === "mailto" && (
+                <motion.div
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="flex items-center gap-2 text-sky-400 text-sm"
+                >
+                  <Mail className="w-4 h-4 flex-shrink-0" />
+                  Opening your email client to send the message directly.
                 </motion.div>
               )}
               {status === "error" && (
@@ -335,15 +355,15 @@ export function Contact() {
                   animate={{ opacity: 1, y: 0 }}
                   className="flex items-center gap-2 text-red-400 text-sm"
                 >
-                  <AlertCircle className="w-4 h-4" />
-                  Something went wrong. Please try again.
+                  <AlertCircle className="w-4 h-4 flex-shrink-0" />
+                  Something went wrong. Please email me directly at {PROFILE.email}.
                 </motion.div>
               )}
 
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed"
+                className="keep-white w-full inline-flex items-center justify-center gap-2 py-3.5 rounded-xl font-semibold text-white text-sm transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-70 disabled:cursor-not-allowed"
                 style={{
                   background: "linear-gradient(135deg,#2563EB,#7C3AED)",
                   boxShadow: "0 4px 20px rgba(37,99,235,0.3)",

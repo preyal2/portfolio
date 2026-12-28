@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 import { SectionHeader } from "./SectionHeader";
-import { Briefcase, Calendar, MapPin, CheckCircle2, ExternalLink } from "lucide-react";
+import { Briefcase, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 
 const experiences = [
   {
@@ -78,8 +78,8 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative section-padding overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #0A0A0A 0%, #0D0D16 100%)" }}
+      className="relative section-padding overflow-hidden portfolio-section-alt"
+      style={{ background: "var(--surface-alt)" }}
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">

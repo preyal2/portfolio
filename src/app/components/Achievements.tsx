@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import { motion } from "motion/react";
 import { SectionHeader } from "./SectionHeader";
-import { Folder, Award, Briefcase, Code2, Flame, TrendingUp } from "lucide-react";
+import { Folder, Award, Briefcase, Code2, Flame, Zap } from "lucide-react";
+import { LEETCODE_SNAPSHOT, PROFILE } from "../data/profile";
 
 const achievements = [
   {
     icon: Folder,
-    value: 12,
+    value: PROFILE.counts.projects,
     suffix: "+",
     label: "Projects & Repositories",
     description: "Data Analytics, AI & Full-Stack",
@@ -15,16 +16,25 @@ const achievements = [
   },
   {
     icon: Flame,
-    value: 328,
+    value: LEETCODE_SNAPSHOT.totalSolved,
     suffix: "+",
     label: "LeetCode Solved",
-    description: "76 Easy, 183 Med, 69 Hard",
+    description: `${LEETCODE_SNAPSHOT.easySolved} Easy, ${LEETCODE_SNAPSHOT.mediumSolved} Med, ${LEETCODE_SNAPSHOT.hardSolved} Hard`,
     color: "#F97316",
     gradient: "from-orange-600 to-orange-400",
   },
   {
+    icon: Zap,
+    value: LEETCODE_SNAPSHOT.streak,
+    suffix: "",
+    label: "Day LeetCode Streak",
+    description: `${LEETCODE_SNAPSHOT.acceptanceRate}% AC submission rate`,
+    color: "#EC4899",
+    gradient: "from-pink-600 to-pink-400",
+  },
+  {
     icon: Briefcase,
-    value: 3,
+    value: PROFILE.counts.internships,
     suffix: "+",
     label: "Internships Completed",
     description: "Edunet, InfoLabz & Flu Social",
@@ -33,7 +43,7 @@ const achievements = [
   },
   {
     icon: Award,
-    value: 30,
+    value: PROFILE.counts.certifications,
     suffix: "+",
     label: "Certifications & Badges",
     description: "IBM, AICTE, NPTEL & GTU",
@@ -42,21 +52,12 @@ const achievements = [
   },
   {
     icon: Code2,
-    value: 14,
+    value: PROFILE.counts.interviewPatterns,
     suffix: "+",
     label: "Interview Patterns",
     description: "UMPIRE algorithmic blueprints",
     color: "#10B981",
     gradient: "from-emerald-600 to-emerald-400",
-  },
-  {
-    icon: TrendingUp,
-    value: 100,
-    suffix: "%",
-    label: "Growth Mindset",
-    description: "Continuous learning & delivery",
-    color: "#EC4899",
-    gradient: "from-pink-600 to-pink-400",
   },
 ];
 
@@ -111,8 +112,8 @@ export function Achievements() {
   return (
     <section
       id="achievements"
-      className="relative section-padding overflow-hidden"
-      style={{ background: "linear-gradient(180deg, #09090B 0%, #0D0D14 50%, #09090B 100%)" }}
+      className="relative section-padding overflow-hidden portfolio-section-alt"
+      style={{ background: "var(--surface-alt)" }}
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">

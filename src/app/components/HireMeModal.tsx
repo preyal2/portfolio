@@ -16,6 +16,7 @@ import {
   Award,
   Code2,
 } from "lucide-react";
+import { LEETCODE_SNAPSHOT, PROFILE } from "../data/profile";
 
 interface HireMeModalProps {
   isOpen: boolean;
@@ -81,11 +82,11 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: "spring", stiffness: 300, damping: 25 }}
-            className="relative w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl my-8"
+            className="theme-modal relative w-full max-w-2xl rounded-2xl overflow-hidden shadow-2xl my-8"
             style={{
-              background: "#0D0D14",
+              background: "var(--surface-elevated)",
               border: "1px solid rgba(37, 99, 235, 0.25)",
-              boxShadow: "0 0 60px rgba(37, 99, 235, 0.15), 0 20px 50px rgba(0, 0, 0, 0.7)",
+              boxShadow: "0 0 60px rgba(37, 99, 235, 0.15), 0 20px 50px rgba(0, 0, 0, 0.5)",
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -169,7 +170,7 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                     Data Analytics &amp; Machine Learning Engineer | Generative AI &amp; Software Developer
                   </p>
                   <p className="text-[#A1A1AA] text-xs mt-2 leading-relaxed">
-                    Actively seeking Software Engineering, AI/ML, and Data Analytics Internship &amp; Full-Time roles. Proven engineering excellence in predictive modeling, autonomous AI agents (Gemini 3.8 Flash), production full-stack systems, and 328+ solved algorithmic challenges.
+                    Actively seeking Software Engineering, AI/ML, and Data Analytics Internship &amp; Full-Time roles. Proven engineering excellence in predictive modeling, autonomous AI agents (Gemini 3.8 Flash), production full-stack systems, and {LEETCODE_SNAPSHOT.totalSolved}+ solved algorithmic challenges.
                   </p>
                 </div>
               </div>
@@ -218,7 +219,7 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                     </span>
                     <div className="text-xs">
                       <span className="font-semibold text-white block">Strong Coding &amp; CS Fundamentals</span>
-                      <span className="text-[#A1A1AA]">Computer Engineering at GTU with 328+ solved LeetCode challenges and 14 interview pattern blueprints.</span>
+                      <span className="text-[#A1A1AA]">Computer Engineering at GTU with {LEETCODE_SNAPSHOT.totalSolved}+ solved LeetCode challenges ({LEETCODE_SNAPSHOT.streak}-day streak) and {PROFILE.counts.interviewPatterns} interview pattern blueprints.</span>
                     </div>
                   </li>
                   <li className="flex gap-2.5 items-start">
@@ -271,7 +272,7 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                 <a
                   href="/resume.pdf"
                   download
-                  className="flex items-center gap-2.5 px-4 py-3 rounded-xl justify-center font-bold text-white text-xs transition-all duration-300 hover:-translate-y-0.5"
+                  className="keep-white flex items-center gap-2.5 px-4 py-3 rounded-xl justify-center font-bold text-white text-xs transition-all duration-300 hover:-translate-y-0.5"
                   style={{
                     background: "linear-gradient(135deg, #2563EB, #7C3AED)",
                     boxShadow: "0 4px 15px rgba(37, 99, 235, 0.3)",
@@ -349,12 +350,18 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
             </div>
 
             {/* Bottom Accent */}
-            <div className="bg-[#0A0A0E] px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-[10px] text-[#8E8E93] border-t border-white/5 font-medium">
+            <div
+              className="px-6 py-4 flex flex-col sm:flex-row justify-between items-center gap-2 text-[10px] text-[#8E8E93] font-medium"
+              style={{
+                background: "var(--surface-alt)",
+                borderTop: "1px solid var(--border-subtle)",
+              }}
+            >
               <span className="flex items-center gap-1">
-                <MapPin className="w-3.5 h-3.5 text-[#8B5CF6]" /> Mehsana, Gujarat, India (Open to relocation)
+                <MapPin className="w-3.5 h-3.5 text-[#8B5CF6]" /> {PROFILE.location} (Open to relocation)
               </span>
               <span className="flex items-center gap-1">
-                <Calendar className="w-3.5 h-3.5 text-blue-400" /> Available: Immediately (July 2026 onwards)
+                <Calendar className="w-3.5 h-3.5 text-blue-400" /> Available: Immediately (2026–2027 Roles &amp; Internships)
               </span>
             </div>
           </motion.div>

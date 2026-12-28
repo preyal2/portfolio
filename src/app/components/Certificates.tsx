@@ -114,8 +114,8 @@ export function Certificates() {
   return (
     <section
       id="certificates"
-      className="relative section-padding overflow-hidden"
-      style={{ background: "#0A0A0A" }}
+      className="relative section-padding overflow-hidden portfolio-section"
+      style={{ background: "var(--surface-page)" }}
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
@@ -160,7 +160,7 @@ export function Certificates() {
             href="https://drive.google.com/drive/u/2/folders/13RzKm24o8PFo9S9sfnpyM99dtJg9AWXt"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white transition-all duration-300 hover:scale-105 whitespace-nowrap shadow-lg"
+            className="keep-white inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-white transition-all duration-300 hover:scale-105 whitespace-nowrap shadow-lg"
             style={{
               background: "linear-gradient(135deg, #2563EB, #7C3AED)",
               boxShadow: "0 4px 14px rgba(37,99,235,0.3)",
@@ -286,7 +286,7 @@ export function Certificates() {
                     {/* View Certificate */}
                     <button
                       onClick={() => setSelected(cert)}
-                      className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
+                      className="keep-white flex-1 inline-flex items-center justify-center gap-2 py-2.5 rounded-xl text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
                       style={{
                         background: `linear-gradient(135deg, ${cert.color}, ${cert.color}cc)`,
                         boxShadow: `0 4px 12px ${cert.color}20`,

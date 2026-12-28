@@ -59,8 +59,8 @@ export function Education() {
   return (
     <section
       id="education"
-      className="relative section-padding overflow-hidden"
-      style={{ background: "#0A0A0A" }}
+      className="relative section-padding overflow-hidden portfolio-section"
+      style={{ background: "var(--surface-page)" }}
     >
       {/* Background */}
       <div className="absolute inset-0 pointer-events-none">
@@ -104,7 +104,7 @@ export function Education() {
                   style={{
                     background: `linear-gradient(135deg, ${edu.color}, ${edu.color}88)`,
                     boxShadow: `0 0 20px ${edu.color}40`,
-                    border: "3px solid #0A0A0A",
+                    border: "3px solid var(--surface-page)",
                   }}
                 >
                   <GraduationCap className="w-3.5 h-3.5 text-white" />

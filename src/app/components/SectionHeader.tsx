@@ -33,9 +33,9 @@ export function SectionHeader({
             centered ? "mx-auto" : ""
           }`}
           style={{
-            background: "rgba(37,99,235,0.1)",
-            border: "1px solid rgba(37,99,235,0.2)",
-            color: "#93C5FD",
+            background: "var(--badge-blue-bg)",
+            border: "1px solid var(--badge-blue-border)",
+            color: "var(--badge-blue-ink)",
             fontFamily: "JetBrains Mono, monospace",
           }}
         >

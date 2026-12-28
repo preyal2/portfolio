@@ -71,11 +71,11 @@ export function CertificateModal({
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.95, y: 10 }}
             transition={{ duration: 0.3, ease: "easeOut" }}
-            className="relative w-full max-w-3xl rounded-2xl overflow-hidden"
+            className="theme-modal relative w-full max-w-3xl rounded-2xl overflow-hidden"
             style={{
-              background: "#0D0D14",
+              background: "var(--surface-elevated)",
               border: `1px solid ${cert.color}30`,
-              boxShadow: `0 0 80px ${cert.color}20, 0 40px 80px rgba(0,0,0,0.6)`,
+              boxShadow: `0 0 80px ${cert.color}20, 0 40px 80px rgba(0,0,0,0.45)`,
             }}
             onClick={(e) => e.stopPropagation()}
           >
@@ -207,7 +207,7 @@ export function CertificateModal({
                 <a
                   href={cert.imagePath}
                   download
-                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
+                  className="keep-white inline-flex items-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white transition-all duration-300 hover:-translate-y-0.5"
                   style={{
                     background: `linear-gradient(135deg, ${cert.color}, ${cert.color}cc)`,
                     boxShadow: `0 4px 15px ${cert.color}30`,

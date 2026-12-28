@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Menu, X, Code2, Download, Sun, Moon } from "lucide-react";
+import { PROFILE } from "../data/profile";
 
 const navLinks = [
   { label: "Home",           href: "#home" },
@@ -8,8 +9,9 @@ const navLinks = [
   { label: "Skills",         href: "#skills" },
   { label: "Experience",     href: "#experience" },
   { label: "Projects",       href: "#projects" },
+  { label: "GitHub",         href: "#github" },
   { label: "LeetCode",       href: "#coding" },
-  { label: "Certifications", href: "#certificates" },
+  { label: "Certificates",   href: "#certificates" },
   { label: "Education",      href: "#education" },
   { label: "Contact",        href: "#contact" },
 ];
@@ -85,15 +87,13 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
       />
 
       <div
-        className="transition-all duration-500"
+        className="transition-all duration-300 theme-nav"
         style={{
-          background: scrolled
-            ? "rgba(9,9,11,0.85)"
-            : "transparent",
+          background: scrolled ? "var(--surface-nav)" : "transparent",
           backdropFilter: scrolled ? "blur(20px)" : "none",
           WebkitBackdropFilter: scrolled ? "blur(20px)" : "none",
-          borderBottom: scrolled ? "1px solid rgba(255,255,255,0.06)" : "none",
-          boxShadow: scrolled ? "0 4px 30px rgba(0,0,0,0.5)" : "none",
+          borderBottom: scrolled ? "1px solid var(--border-subtle)" : "none",
+          boxShadow: scrolled ? "0 4px 30px rgba(0,0,0,0.18)" : "none",
         }}
       >
         <div className="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
@@ -102,7 +102,7 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
             onClick={() => handleNav("Home", "#home")}
             className="flex items-center gap-2.5 group"
           >
-            <div className="relative w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 via-violet-600 to-sky-500 flex items-center justify-center shadow-lg group-hover:shadow-blue-600/50 transition-shadow duration-300">
+            <div className="keep-white relative w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 via-violet-600 to-sky-500 flex items-center justify-center shadow-lg group-hover:shadow-blue-600/50 transition-shadow duration-300">
               <Code2 className="w-4 h-4 text-white" />
               <div className="absolute inset-0 rounded-lg bg-gradient-to-br from-blue-600 via-violet-600 to-sky-500 blur-md opacity-0 group-hover:opacity-60 transition-opacity duration-300" />
             </div>
@@ -112,14 +112,14 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
           </button>
 
           {/* Desktop Links */}
-          <ul className="hidden lg:flex items-center gap-0.5">
+          <ul className="hidden xl:flex items-center gap-0.5">
             {navLinks.map((link) => (
               <li key={link.label}>
                 <button
                   onClick={() => handleNav(link.label, link.href)}
                   className="relative px-2.5 py-1.5 text-sm font-medium transition-colors duration-200 rounded-lg group"
                   style={{
-                    color: active === link.label ? "#FFFFFF" : "#A1A1AA",
+                    color: active === link.label ? "var(--ink-primary)" : "var(--ink-secondary)",
                   }}
                 >
                   <span className="relative z-10">{link.label}</span>
@@ -144,10 +144,10 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
           </ul>
 
           {/* CTA */}
-          <div className="hidden lg:flex items-center gap-2">
+          <div className="hidden xl:flex items-center gap-2">
             <button
               onClick={onHireMeClick}
-              className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs font-extrabold tracking-wide uppercase transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] relative overflow-hidden group"
+              className="keep-white inline-flex items-center gap-2 px-4 py-2 rounded-full text-white text-xs font-extrabold tracking-wide uppercase transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_0_20px_rgba(16,185,129,0.5)] relative overflow-hidden group"
               style={{
                 background: "linear-gradient(135deg, #10B981, #059669)",
                 border: "1px solid rgba(52,211,153,0.4)",
@@ -158,10 +158,10 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
               Hire Me
             </button>
             <a
-              href="https://www.linkedin.com/in/preyalmodi"
+              href={PROFILE.urls.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="px-3.5 py-1.5 rounded-full text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400"
+              className="theme-chip px-3.5 py-1.5 rounded-full text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-blue-400"
               style={{
                 background: "rgba(37,99,235,0.14)",
                 border: "1px solid rgba(37,99,235,0.28)",
@@ -172,7 +172,7 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
             <a
               href="/resume.pdf"
               download
-              className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xs font-semibold hover:shadow-lg hover:shadow-blue-600/30 transition-all duration-300 hover:-translate-y-0.5"
+              className="keep-white inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xs font-semibold hover:shadow-lg hover:shadow-blue-600/30 transition-all duration-300 hover:-translate-y-0.5"
             >
               <Download className="w-3.5 h-3.5" />
               Resume
@@ -181,6 +181,7 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
             {onToggleTheme && (
               <button
                 onClick={onToggleTheme}
+                aria-label={isLight ? "Switch to Dark Theme" : "Switch to Light Theme"}
                 className="w-8 h-8 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110"
                 style={{
                   background: isLight ? "rgba(37,99,235,0.08)" : "rgba(255,255,255,0.08)",
@@ -194,15 +195,31 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
             )}
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            className="lg:hidden text-white p-2 rounded-lg"
-            style={{ background: "rgba(255,255,255,0.06)", border: "1px solid rgba(255,255,255,0.08)" }}
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label="Toggle menu"
-          >
-            {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile Controls */}
+          <div className="xl:hidden flex items-center gap-2">
+            {onToggleTheme && (
+              <button
+                onClick={onToggleTheme}
+                aria-label={isLight ? "Switch to Dark Theme" : "Switch to Light Theme"}
+                className="w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200"
+                style={{
+                  background: "var(--surface-subtle)",
+                  border: "1px solid var(--border-subtle)",
+                  color: isLight ? "#2563EB" : "#F59E0B",
+                }}
+              >
+                {isLight ? <Moon className="w-4 h-4" /> : <Sun className="w-4 h-4" />}
+              </button>
+            )}
+            <button
+              className="text-white p-2 rounded-lg"
+              style={{ background: "var(--surface-subtle)", border: "1px solid var(--border-subtle)" }}
+              onClick={() => setMenuOpen(!menuOpen)}
+              aria-label="Toggle menu"
+            >
+              {menuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -214,11 +231,11 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
             transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="lg:hidden overflow-hidden"
+            className="xl:hidden overflow-hidden theme-nav"
             style={{
-              background: "rgba(9,9,11,0.95)",
+              background: "var(--surface-nav)",
               backdropFilter: "blur(20px)",
-              borderBottom: "1px solid rgba(255,255,255,0.06)",
+              borderBottom: "1px solid var(--border-subtle)",
             }}
           >
             <div className="max-w-7xl mx-auto px-6 py-4 flex flex-col gap-1">
@@ -227,21 +244,21 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
                   key={link.label}
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: i * 0.05 }}
+                  transition={{ delay: i * 0.04 }}
                   onClick={() => handleNav(link.label, link.href)}
                   className="text-left py-3 px-4 rounded-lg text-sm font-medium transition-all duration-200"
                   style={{
-                    color: active === link.label ? "#FFFFFF" : "#A1A1AA",
+                    color: active === link.label ? "var(--ink-primary)" : "var(--ink-secondary)",
                     background: active === link.label ? "rgba(59,130,246,0.1)" : "transparent",
                   }}
                 >
                   {link.label}
                 </motion.button>
               ))}
-              <div className="flex flex-col gap-2.5 mt-3 pt-3" style={{ borderTop: "1px solid rgba(255,255,255,0.06)" }}>
+              <div className="flex flex-col gap-2.5 mt-3 pt-3" style={{ borderTop: "1px solid var(--border-subtle)" }}>
                 <button
                   onClick={onHireMeClick}
-                  className="w-full text-center py-2.5 rounded-full text-sm font-bold text-white flex items-center justify-center gap-2"
+                  className="keep-white w-full text-center py-2.5 rounded-full text-sm font-bold text-white flex items-center justify-center gap-2"
                   style={{
                     background: "linear-gradient(135deg, #10B981, #059669)",
                     boxShadow: "0 0 10px rgba(16,185,129,0.2)",
@@ -252,18 +269,18 @@ export function Navbar({ onHireMeClick, isLight = false, onToggleTheme }: Navbar
                 </button>
                 <div className="flex gap-2 w-full">
                   <a
-                    href="https://www.linkedin.com/in/preyalmodi"
+                    href={PROFILE.urls.linkedin}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex-1 text-center py-2 rounded-full text-xs font-semibold text-white"
-                    style={{ background: "rgba(255,255,255,0.04)", border: "1px solid rgba(255,255,255,0.08)" }}
+                    className="theme-chip flex-1 text-center py-2 rounded-full text-xs font-semibold text-white"
+                    style={{ background: "var(--surface-subtle)", border: "1px solid var(--border-subtle)" }}
                   >
                     LinkedIn
                   </a>
                   <a
                     href="/resume.pdf"
                     download
-                    className="flex-1 text-center py-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xs font-semibold"
+                    className="keep-white flex-1 text-center py-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 text-white text-xs font-semibold"
                   >
                     Resume
                   </a>

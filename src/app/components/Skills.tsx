@@ -1,9 +1,10 @@
 import { motion } from "motion/react";
 import { SectionHeader } from "./SectionHeader";
 import {
-  Terminal, Layout, Database, Brain, Wrench, BookOpen,
-  Bot, LineChart, Network, Sparkles, Cpu, Code2,
+  Terminal, Layout, Database, Brain, BookOpen,
+  LineChart, Network, Sparkles,
 } from "lucide-react";
+import { LEETCODE_SNAPSHOT } from "../data/profile";
 
 type Level = "Expert" | "Advanced" | "Intermediate" | "Familiar";
 
@@ -57,7 +58,7 @@ const genAi: SkillItem[] = [
 
 const frontend: SkillItem[] = [
   { name: "React 18",       icon: "⚛️", color: "#61DAFB", level: "Advanced",     width: 88 },
-  { name: "Tailwind CSS",   icon: "💨", color: "#38BDF8", level: "Expert",       width: 90 },
+  { name: "Tailwind CSS 4", icon: "💨", color: "#38BDF8", level: "Expert",       width: 90 },
   { name: "Vite 6",         icon: "⚡", color: "#646CFF", level: "Advanced",     width: 85 },
   { name: "HTML5 & Canvas", icon: "🌐", color: "#EA580C", level: "Expert",       width: 92 },
   { name: "CSS3 / Glass",   icon: "🎨", color: "#2563EB", level: "Expert",       width: 90 },
@@ -158,8 +159,8 @@ export function Skills() {
   return (
     <section
       id="skills"
-      className="relative section-padding overflow-hidden"
-      style={{ background: "#0A0A0A" }}
+      className="relative section-padding overflow-hidden portfolio-section"
+      style={{ background: "var(--surface-page)" }}
     >
       {/* Background decorations */}
       <div className="absolute inset-0 pointer-events-none">
@@ -357,7 +358,7 @@ export function Skills() {
             <div className="flex items-center gap-3 mb-5">
               <BookOpen className="w-4.5 h-4.5 text-pink-400" />
               <h3 className="text-white font-bold text-sm" style={{ fontFamily: "Poppins,sans-serif" }}>
-                CS Core Foundations &amp; Algorithmic Discipline (328+ Solved DSA)
+                CS Core Foundations &amp; Algorithmic Discipline ({LEETCODE_SNAPSHOT.totalSolved}+ Solved DSA)
               </h3>
             </div>
             <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-8 gap-3">

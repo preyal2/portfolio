@@ -1,4 +1,4 @@
-import { Suspense, lazy, useState } from "react";
+import { Suspense, lazy, useEffect, useState } from "react";
 import { LoadingScreen } from "./components/LoadingScreen";
 import { CustomCursor } from "./components/CustomCursor";
 import { ScrollProgress } from "./components/ScrollProgress";
@@ -35,16 +35,41 @@ function SectionFallback() {
   );
 }
 
+const THEME_STORAGE_KEY = "preyal-portfolio-theme";
+
 export default function App() {
   const [hireMeOpen, setHireMeOpen] = useState(false);
-  const [isLight, setIsLight] = useState(false);
+  const [isLight, setIsLight] = useState<boolean>(() => {
+    try {
+      return window.localStorage.getItem(THEME_STORAGE_KEY) === "light";
+    } catch {
+      return false;
+    }
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("light-theme", isLight);
+    root.dataset.theme = isLight ? "light" : "dark";
+
+    const themeMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeMeta) {
+      themeMeta.setAttribute("content", isLight ? "#FFFFFF" : "#09090B");
+    }
+
+    try {
+      window.localStorage.setItem(THEME_STORAGE_KEY, isLight ? "light" : "dark");
+    } catch {
+      // Ignore storage errors (private mode, restricted contexts)
+    }
+  }, [isLight]);
 
   return (
     <div
-      className={`min-h-screen transition-colors duration-500 ${isLight ? "light-bg" : ""}`}
+      className={`min-h-screen transition-colors duration-300 ${isLight ? "light-theme" : ""}`}
       style={{
-        background: isLight ? "#FFFFFF" : "#0A0A0A",
-        color: isLight ? "#111827" : "#FFFFFF",
+        background: "var(--surface-page)",
+        color: "var(--ink-primary)",
       }}
     >
       {/* Global overlays */}
@@ -55,13 +80,17 @@ export default function App() {
       <HireMeModal isOpen={hireMeOpen} onClose={() => setHireMeOpen(false)} />
 
       {/* Noise texture overlay */}
-      <div className="noise-overlay" aria-hidden="true" style={{ opacity: isLight ? 0.015 : 0.025 }} />
+      <div
+        className="noise-overlay"
+        aria-hidden="true"
+        style={{ opacity: isLight ? 0.01 : 0.025 }}
+      />
 
       {/* Navigation */}
       <Navbar
         onHireMeClick={() => setHireMeOpen(true)}
         isLight={isLight}
-        onToggleTheme={() => setIsLight(!isLight)}
+        onToggleTheme={() => setIsLight((prev) => !prev)}
       />
 
       {/* Main content */}
