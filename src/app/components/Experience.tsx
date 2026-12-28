@@ -4,6 +4,28 @@ import { Briefcase, Calendar, MapPin, CheckCircle2 } from "lucide-react";
 
 const experiences = [
   {
+    role: "Data Analytics Virtual Intern",
+    company: "VOIS × AICTE × Edunet Foundation",
+    location: "India (Remote)",
+    period: "Aug 10, 2026 – Sep 10, 2026",
+    duration: "1 month",
+    type: "Virtual",
+    color: "#E11D48",
+    colorSecondary: "#F43F5E",
+    gradient: "from-rose-600 to-red-500",
+    emoji: "📊",
+    summary:
+      "Completed the AICTE and 'VOIS for Tech University Engagement Program' led Virtual Internship on 'Data Analytics', implemented by Edunet Foundation in partnership with Vodafone Idea Foundation.",
+    impact: [
+      "Completed the AICTE-aligned virtual internship track focused on practical Data Analytics workflows",
+      "Participated in the VOIS for Tech University Engagement Program (Vodafone Idea Foundation)",
+      "Collaborated under Edunet Foundation mentorship representing GTU — Institute of Technology and Research",
+      "Awarded Certificate of Internship signed by Vodafone Idea Foundation & Edunet Foundation (Aug 10 – Sep 10, 2026)",
+    ],
+    tags: ["Data Analytics", "AICTE", "VOIS for Tech", "Vodafone Idea Foundation", "Edunet Foundation"],
+    link: null,
+  },
+  {
     role: "Emerging Technologies Intern",
     company: "Edunet Foundation",
     location: "India (Remote)",
@@ -92,10 +114,10 @@ export function Experience() {
 
       <div className="relative z-10 max-w-5xl mx-auto px-6">
         <SectionHeader
-          badge="3+ Internships Completed"
+          badge="4 Completed Internships"
           title="Professional"
-          highlight="Experience (3+)"
-          subtitle="Real-world internship experience spanning 3+ completed roles in Emerging Technologies (Edunet × AICTE × IBM), Machine Learning (InfoLabz), and Web Development (Flu Social)."
+          highlight="Experience (4)"
+          subtitle="Real-world internship experience across 4 completed roles: Data Analytics (VOIS × AICTE × Edunet), Emerging Technologies (Edunet × AICTE), Machine Learning (InfoLabz), and Web Development (Flu Social)."
         />
 
         {/* Experience cards — vertical stack, no alternating (cleaner on all screen sizes) */}

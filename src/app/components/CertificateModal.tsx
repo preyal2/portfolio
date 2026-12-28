@@ -113,7 +113,20 @@ export function CertificateModal({
                           fontFamily: "JetBrains Mono,monospace",
                         }}
                       >
-                        {cert.score.startsWith("ID:") || cert.score.startsWith("Cert") ? cert.score : `Score: ${cert.score}`}
+                        Score: {cert.score}
+                      </span>
+                    )}
+                    {cert.credentialId && (
+                      <span
+                        className="text-xs font-semibold px-2 py-0.5 rounded-full"
+                        style={{
+                          background: "var(--surface-subtle)",
+                          border: "1px solid var(--border-subtle)",
+                          color: "var(--ink-secondary)",
+                          fontFamily: "JetBrains Mono,monospace",
+                        }}
+                      >
+                        {cert.credentialId}
                       </span>
                     )}
                   </div>
@@ -124,6 +137,9 @@ export function CertificateModal({
                     {cert.title}
                   </h3>
                   <p className="text-[#A1A1AA] text-sm mt-0.5">{cert.type}</p>
+                  <p className="text-[#A1A1AA] text-xs leading-relaxed mt-2">
+                    {cert.description}
+                  </p>
                 </div>
               </div>
 
@@ -132,9 +148,9 @@ export function CertificateModal({
                 onClick={onClose}
                 className="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 transition-all duration-200 hover:scale-110"
                 style={{
-                  background: "rgba(255,255,255,0.06)",
-                  border: "1px solid rgba(255,255,255,0.08)",
-                  color: "#A1A1AA",
+                  background: "var(--surface-subtle)",
+                  border: "1px solid var(--border-subtle)",
+                  color: "var(--ink-secondary)",
                 }}
                 aria-label="Close certificate viewer"
               >

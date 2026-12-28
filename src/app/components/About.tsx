@@ -185,7 +185,7 @@ export function About() {
                   scalable full-stack engineering (React 18, TypeScript, Vite, FastAPI, PHP 8.3 MVC), and algorithmic problem-solving rigor.
                 </p>
                 <p>
-                  Through <strong className="text-white">3+ industry internships</strong> (Emerging Tech at Edunet × AICTE, Machine Learning at InfoLabz, and Web Dev at Flu Social),
+                  Through <strong className="text-white">{PROFILE.counts.internships} industry internships</strong> (Data Analytics at VOIS × AICTE × Edunet, Emerging Tech at Edunet × AICTE, Machine Learning at InfoLabz, and Web Dev at Flu Social),
                   I have contributed to production codebases and delivered real-world client solutions.
                 </p>
                 <p>
@@ -198,7 +198,7 @@ export function About() {
                   <strong className="text-white">{LEETCODE_SNAPSHOT.streak}-day streak</strong>,
                   mastery of {PROFILE.counts.interviewPatterns} interview patterns (UMPIRE), and{" "}
                   <strong className="text-white">{PROFILE.counts.certifications}+ verified credentials</strong>{" "}
-                  from IBM SkillsBuild, Edunet, NPTEL IIT Roorkee, and GTU.
+                  from VOIS × AICTE × Edunet Foundation, NPTEL (IIT Kharagpur &amp; IIT Roorkee), and GTU-ITR.
                 </p>
               </div>
             </div>

@@ -24,7 +24,7 @@ export const PROFILE = {
   },
   counts: {
     projects: 12,
-    internships: 3,
+    internships: 4,
     certifications: 30,
     interviewPatterns: 14,
   },

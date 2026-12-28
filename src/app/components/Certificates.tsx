@@ -12,10 +12,12 @@ export interface Certificate {
   issuerShort: string;
   date: string;
   type: string;
+  description: string;
   skills: string[];
   color: string;
   emoji: string;
   credentialUrl: string | null;
+  credentialId?: string | null;
   score: string | null;
   gradient: string;
   imagePath: string | null;
@@ -23,60 +25,55 @@ export interface Certificate {
 
 export const certificates: Certificate[] = [
   {
+    title: "Virtual Internship on Data Analytics",
+    issuer: "VOIS × AICTE × Edunet Foundation",
+    issuerShort: "VOIS × AICTE",
+    date: "Aug 10 – Sep 10, 2026",
+    type: "Certificate of Internship · VOIS for Tech",
+    description:
+      "Completed the AICTE and 'VOIS for Tech University Engagement Program' led Virtual Internship on 'Data Analytics', implemented by Edunet Foundation in partnership with Vodafone Idea Foundation, representing Gujarat Technological University — Institute of Technology and Research.",
+    skills: ["Data Analytics", "AICTE", "VOIS for Tech", "Vodafone Idea Foundation", "Edunet Foundation"],
+    color: "#E11D48",
+    emoji: "📊",
+    credentialUrl: null,
+    credentialId: "VOIS for Tech University Engagement Program",
+    score: null,
+    gradient: "from-rose-600 to-red-500",
+    imagePath: "/certificates/vois-aicte-data-analytics-internship.jpg",
+  },
+  {
+    title: "Computer Vision",
+    issuer: "NPTEL — IIT Kharagpur",
+    issuerShort: "NPTEL",
+    date: "Jul – Oct 2026",
+    type: "12-Week Course · 4 Credits · SWAYAM",
+    description:
+      "Completed the 12-week NPTEL online certification course (4 credits recommended, funded by MoE, Govt. of India via SWAYAM & Skill India) on Computer Vision offered by IIT Kharagpur, earning a consolidated score of 54% (Online Assignments: 23.75/25, Proctored Exam: 30/75) among 3,599 registered candidates.",
+    skills: ["Computer Vision", "IIT Kharagpur", "Assignments 23.75/25", "Proctored Exam 30/75", "3,599 Registered"],
+    color: "#7C3AED",
+    emoji: "👁️",
+    credentialUrl: null,
+    credentialId: "Roll No: NPTEL26CS158S1050500642",
+    score: "54% · 4 Credits",
+    gradient: "from-violet-600 to-purple-600",
+    imagePath: "/certificates/nptel-computer-vision.jpg",
+  },
+  {
     title: "4-Week Internship in Emerging Technologies",
     issuer: "Edunet Foundation × AICTE",
     issuerShort: "Edunet",
     date: "Jun 12 – Jul 10, 2026",
     type: "Internship Certificate",
+    description:
+      "Completed a 4-week internship in Emerging Technologies covering Agentic AI, Cyber Security, and Quantum Computing using IBM SkillsBuild, IBM Cloud, and IBM BoB — organized by Edunet Foundation in collaboration with AICTE.",
     skills: ["Agentic AI", "Cyber Security", "Quantum Computing", "IBM SkillsBuild", "IBM Cloud"],
     color: "#2563EB",
     emoji: "🤖",
     credentialUrl: null,
-    score: "ID: INTERNSHIP_177763906469f49e98e105d",
+    credentialId: "ID: INTERNSHIP_177763906469f49e98e105d",
+    score: null,
     gradient: "from-blue-600 to-indigo-600",
     imagePath: "/certificates/edunet-emerging-tech-internship.jpg",
-  },
-  {
-    title: "Getting Started with Artificial Intelligence",
-    issuer: "IBM SkillsBuild",
-    issuerShort: "IBM",
-    date: "Jun 22, 2026",
-    type: "Course Certificate",
-    skills: ["AI Fundamentals", "Machine Learning Basics", "Neural Networks", "IBM Watson"],
-    color: "#7C3AED",
-    emoji: "🧠",
-    credentialUrl: "https://www.credly.com/badges/755ad53a-777d-4e88-b533-414f93e07f12",
-    score: null,
-    gradient: "from-violet-600 to-purple-600",
-    imagePath: "/certificates/ibm-getting-started-ai.jpg",
-  },
-  {
-    title: "Journey to Cloud: Envisioning Your Solution",
-    issuer: "IBM SkillsBuild",
-    issuerShort: "IBM",
-    date: "Jun 24, 2026",
-    type: "Course Certificate",
-    skills: ["Cloud Architecture", "IBM Cloud", "Cloud Strategy", "Solution Design"],
-    color: "#38BDF8",
-    emoji: "☁️",
-    credentialUrl: "https://www.credly.com/badges/87bea39d-7709-42b6-940e-b45defc86aa2",
-    score: null,
-    gradient: "from-cyan-600 to-teal-600",
-    imagePath: "/certificates/ibm-journey-to-cloud.jpg",
-  },
-  {
-    title: "Getting Started with Cybersecurity",
-    issuer: "IBM SkillsBuild",
-    issuerShort: "IBM",
-    date: "Jun 24, 2026",
-    type: "Course Certificate",
-    skills: ["Cybersecurity Fundamentals", "Network Security", "Threat Analysis", "Security Protocols"],
-    color: "#22C55E",
-    emoji: "🔐",
-    credentialUrl: "https://www.credly.com/badges/1756a8a2-b4f7-4da6-af11-c51e866cc98b",
-    score: null,
-    gradient: "from-emerald-600 to-green-600",
-    imagePath: "/certificates/ibm-cybersecurity.jpg",
   },
   {
     title: "Business Analytics and Data Mining Modeling using R",
@@ -84,10 +81,13 @@ export const certificates: Certificate[] = [
     issuerShort: "NPTEL",
     date: "Jan – Apr 2026",
     type: "Elite · 12-Week Course · 4 Credits",
+    description:
+      "Completed the 12-week NPTEL Elite online certification course (4 credits) offered by IIT Roorkee on Business Analytics and Data Mining Modeling using R, achieving a consolidated score of 62%.",
     skills: ["R Programming", "Data Mining", "Business Analytics", "Statistical Modeling", "IIT Roorkee"],
     color: "#F59E0B",
     emoji: "🏆",
     credentialUrl: null,
+    credentialId: null,
     score: "62% · Elite",
     gradient: "from-amber-600 to-orange-600",
     imagePath: "/certificates/nptel-business-analytics.jpg",
@@ -98,11 +98,14 @@ export const certificates: Certificate[] = [
     issuerShort: "GTU-ITR",
     date: "Nov 10 – Nov 14, 2025",
     type: "Workshop & Hands on Training",
+    description:
+      "Completed the 5-day workshop and hands-on training program on Advanced Web Development with Tailwind CSS conducted at GTU — Institute of Technology and Research, covering responsive modern UI development with HTML5 and Tailwind CSS.",
     skills: ["Tailwind CSS", "Web Development", "HTML5", "Responsive Design", "Frontend Development"],
     color: "#2563EB",
     emoji: "🎨",
     credentialUrl: null,
-    score: "Cert No: GTU-ITR/CE/Workshop/2025/49",
+    credentialId: "Cert No: GTU-ITR/CE/Workshop/2025/49",
+    score: null,
     gradient: "from-sky-400 to-blue-500",
     imagePath: "/certificates/gtu-itr-tailwind.jpg",
   },
@@ -131,7 +134,7 @@ export function Certificates() {
           badge="Credentials"
           title="Verified"
           highlight="Certifications (30+)"
-          subtitle="Over 30+ verified certificates, badges, and learning milestones from IBM SkillsBuild, Edunet × AICTE, NPTEL (IIT Roorkee), and GTU-ITR."
+          subtitle="Featured internship and course credentials from VOIS × AICTE × Edunet Foundation, NPTEL (IIT Kharagpur & IIT Roorkee), and GTU-ITR."
         />
 
         {/* Drive Link Banner */}
@@ -227,14 +230,14 @@ export function Certificates() {
 
                 {/* Title */}
                 <h3
-                  className="text-white font-bold text-base leading-snug mb-2 flex-1"
+                  className="text-white font-bold text-base leading-snug mb-2"
                   style={{ fontFamily: "Poppins,sans-serif" }}
                 >
                   {cert.title}
                 </h3>
 
                 {/* Type & Date */}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4 text-xs text-[#A1A1AA]">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-3 text-xs text-[#A1A1AA]">
                   <span className="flex items-center gap-1.5">
                     <Trophy className="w-3.5 h-3.5" style={{ color: cert.color }} />
                     {cert.type}
@@ -245,20 +248,44 @@ export function Certificates() {
                   </span>
                 </div>
 
-                {/* Extra Meta information (score / cert code) */}
-                {cert.score && (
-                  <div className="mb-4">
-                    <span
-                      className="inline-block px-3 py-1 rounded-full text-xs font-semibold"
-                      style={{
-                        background: "rgba(255,255,255,0.03)",
-                        border: "1px solid rgba(255,255,255,0.08)",
-                        color: "#E4E4E7",
-                        fontFamily: "JetBrains Mono,monospace",
-                      }}
-                    >
-                      {cert.score.startsWith("Cert") || cert.score.startsWith("ID:") ? "" : "Result: "}{cert.score}
-                    </span>
+                {/* Description */}
+                <p
+                  className="text-[#A1A1AA] text-xs leading-relaxed mb-4 flex-1"
+                  style={{ fontFamily: "Inter,sans-serif" }}
+                >
+                  {cert.description}
+                </p>
+
+                {/* Extra Meta information (score / credential ID) */}
+                {(cert.score || cert.credentialId) && (
+                  <div className="mb-4 flex flex-wrap gap-1.5">
+                    {cert.score && (
+                      <span
+                        className="inline-block px-3 py-1 rounded-full text-xs font-semibold"
+                        style={{
+                          background: "var(--surface-subtle)",
+                          border: "1px solid var(--border-subtle)",
+                          color: "var(--ink-primary)",
+                          fontFamily: "JetBrains Mono,monospace",
+                        }}
+                      >
+                        Result: {cert.score}
+                      </span>
+                    )}
+                    {cert.credentialId && (
+                      <span
+                        className="inline-block px-3 py-1 rounded-full text-[11px] font-medium max-w-full truncate"
+                        style={{
+                          background: "var(--surface-subtle)",
+                          border: "1px solid var(--border-subtle)",
+                          color: "var(--ink-secondary)",
+                          fontFamily: "JetBrains Mono,monospace",
+                        }}
+                        title={cert.credentialId}
+                      >
+                        {cert.credentialId}
+                      </span>
+                    )}
                   </div>
                 )}
 
@@ -348,8 +375,8 @@ export function Certificates() {
         >
           {[
             { emoji: "🏆", label: "Total Certifications", count: "30+ Verified Badges" },
-            { emoji: "🏢", label: "Internships Done", count: "3+ Professional Experience" },
-            { emoji: "🎓", label: "NPTEL & Universities", count: "IIT Roorkee & GTU Certified" },
+            { emoji: "🏢", label: "Internships Done", count: "4 Completed Internships" },
+            { emoji: "🎓", label: "NPTEL & Universities", count: "IIT Kharagpur, IIT Roorkee & GTU" },
           ].map(({ emoji, label, count }) => (
             <div
               key={label}

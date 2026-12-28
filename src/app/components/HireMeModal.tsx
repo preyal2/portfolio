@@ -209,8 +209,8 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                       <Briefcase className="w-3 h-3" />
                     </span>
                     <div className="text-xs">
-                      <span className="font-semibold text-white block">3+ Professional Internships</span>
-                      <span className="text-[#A1A1AA]">Completed internships in Emerging Tech (Edunet × AICTE), ML (InfoLabz), and Web Dev (Flu Social).</span>
+                      <span className="font-semibold text-white block">{PROFILE.counts.internships} Professional Internships</span>
+                      <span className="text-[#A1A1AA]">Completed internships in Data Analytics (VOIS × AICTE × Edunet), Emerging Tech (Edunet × AICTE), ML (InfoLabz), and Web Dev (Flu Social).</span>
                     </div>
                   </li>
                   <li className="flex gap-2.5 items-start">
@@ -227,8 +227,8 @@ export function HireMeModal({ isOpen, onClose }: HireMeModalProps) {
                       <Award className="w-3 h-3" />
                     </span>
                     <div className="text-xs">
-                      <span className="font-semibold text-white block">30+ Certified Credentials</span>
-                      <span className="text-[#A1A1AA]">IBM SkillsBuild badges, NPTEL IIT Roorkee, AICTE &amp; GTU-ITR certifications.</span>
+                      <span className="font-semibold text-white block">{PROFILE.counts.certifications}+ Certified Credentials</span>
+                      <span className="text-[#A1A1AA]">VOIS × AICTE × Edunet Foundation, NPTEL (IIT Kharagpur &amp; IIT Roorkee), and GTU-ITR certifications.</span>
                     </div>
                   </li>
                 </ul>
